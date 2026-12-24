@@ -2,16 +2,16 @@
 
 ## Current state
 
-- Repository: `miku-md2formats-skills`, package version `0.6.0`.
+- Repository: `miku-md2formats-skills`, package version `0.7.3` (local changes are not committed).
 - Installed skill: `igapyon-miku-md2formats`.
 - Four output formats are covered by eight pinned self-contained runtimes:
   Node.js and Java for HTML, DOCX, XLSX, and PPTX.
-- HTML uses `miku-md2html` and `miku-md2html-java` `v0.6.0`. Both place the
-  table of contents after an article's opening H1 when present, and collapse
-  repeated structural blank lines. The Java release uses Node v0.4.0 as its
-  compatibility baseline and does not claim full feature parity with Node
-  v0.6.0. Both backends reference local raster images by default; use
-  `--image-mode embed` to embed them.
+- HTML uses `miku-md2html` and `miku-md2html-java` `v0.7.3`, obtained from
+  GitHub Releases and verified against published SHA-256 digests. The Java
+  implementation targets Node v0.7.3 compatibility, with known differences.
+  Both reference local raster images by default; use `--image-mode embed` to
+  embed them. Use `--theme` to set the initial HTML theme. Readers can switch
+  themes in the browser, where Java also highlights code when JavaScript is enabled.
 - Runtime provenance, source commits, release links, and SHA-256 values are in
   `skills/igapyon-miku-md2formats/references/upstreams.md`.
 
@@ -57,12 +57,15 @@
 - Package version `0.6.0` was selected independently of the bundled CLI
   versions. `npm run build` passed after the bump and generated
   `bundle/igapyon-miku-md2formats-skills-0.6.0.zip`.
-- Local version is `0.6.0`; the expected matching tag is `v0.6.0`. Ensure the
-  tag points to the merged release commit containing this bundle. GitHub
-  Release publication remains a human UI step.
+- At package version `0.7.2`, the isolated build passed both repository tests
+  and ZIP verification. Node.js and Java HTML smoke conversions succeeded.
+  The local ZIP is `bundle/igapyon-miku-md2formats-skills-0.7.2.zip`.
+  Changes remain uncommitted; no tag or GitHub Release was created.
 
 ## Follow-up
 
 When upstream publishes a Java XLSX release that preserves literal
 underscores, review and pin it, verify the behavior, then remove or revise the
 limitation in the skill references and `TODO.md`.
+
+- Package 0.7.3 includes the Node.js and Java HTML v0.7.3 Release artifacts.

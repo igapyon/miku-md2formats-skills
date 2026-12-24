@@ -144,3 +144,13 @@ repository tests, validated all eight bundled CLI versions, and regenerated
 The skill package version was then set to `0.6.0`, independently of the
 bundled CLI versions. `npm run build` passed and generated
 `bundle/igapyon-miku-md2formats-skills-0.6.0.zip`.
+
+## HTML v0.7.2 intake (2026-12-24)
+
+The Node.js and Java v0.7.2 executable assets were obtained from their GitHub
+Releases and checked against the published SHA-256 digests. Their source
+commits and digests are recorded in `skills/igapyon-miku-md2formats/references/upstreams.md`.
+The skill package version is 0.7.2. The build passed both repository tests and
+ZIP verification in an isolated copy, and representative Node.js and Java HTML
+conversions succeeded. The Java implementation targets Node v0.7.2 while
+retaining documented differences, including browser-side syntax highlighting.
