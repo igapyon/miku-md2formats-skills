@@ -44441,347 +44441,8 @@ function normalizeStructuralWhitespace(root7) {
 }
 
 // src/ts/generated/viewer-assets.ts
-var themeCss = `:root {
-  color-scheme: light dark;
-  --page: #f8f8f5;
-  --text: #202124;
-  --muted: #5d606b;
-  --surface: #f0f1f4;
-  --surface-high: #e9ebf0;
-  --outline: #d6d9e2;
-  --outline-strong: #787d8a;
-  --primary: #5263a6;
-  --on-primary: #ffffff;
-  --primary-container: #e4e8ff;
-  --on-primary-container: #172453;
-  --focus: #31478f;
-  --syntax-keyword: #5263a6;
-  --syntax-string: #2f6b48;
-  --syntax-number: #805313;
-  --syntax-name: #6f4b85;
-  --syntax-comment: #5d606b;
-  --syntax-addition: #2f6b48;
-  --syntax-addition-bg: #e6f0e8;
-  --syntax-deletion: #993f43;
-  --syntax-deletion-bg: #f8e7e7;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #17191d;
-    --text: #e7e8ea;
-    --muted: #b9bdc7;
-    --surface: #24272d;
-    --surface-high: #2c3037;
-    --outline: #454a54;
-    --outline-strong: #9298a5;
-    --primary: #b4c2ff;
-    --on-primary: #202b55;
-    --primary-container: #394675;
-    --on-primary-container: #e0e5ff;
-    --focus: #c6d0ff;
-    --syntax-keyword: #b4c2ff;
-    --syntax-string: #a5d6ac;
-    --syntax-number: #e5c07b;
-    --syntax-name: #d9b4e7;
-    --syntax-comment: #b9bdc7;
-    --syntax-addition: #a5d6ac;
-    --syntax-addition-bg: #203c2c;
-    --syntax-deletion: #f0b1b5;
-    --syntax-deletion-bg: #462a2d;
-  }
-}
-
-* { box-sizing: border-box; }
-html { background: var(--page); color: var(--text); }
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--text);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-main {
-  width: min(100% - 2.5rem, 64rem);
-  margin-inline: auto;
-  padding-block: clamp(2rem, 7vw, 5.5rem) 5rem;
-}
-article { min-width: 0; max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; }
-h1, h2, h3, h4, h5, h6 { line-height: 1.28; scroll-margin-top: 1rem; text-wrap: pretty; }
-h1 {
-  margin: 0 0 1.15rem;
-  font-size: clamp(2.15rem, 6vw, 3.4rem);
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  line-height: 1.16;
-}
-h2 {
-  margin: 3.5rem 0 1rem;
-  padding-block-end: 0.7rem;
-  border-block-end: 1px solid var(--outline);
-  font-size: clamp(1.45rem, 4vw, 1.9rem);
-  font-weight: 630;
-  letter-spacing: -0.02em;
-}
-h3 { margin: 2.25rem 0 0.75rem; color: var(--primary); font-size: 1.25rem; font-weight: 620; }
-h4, h5, h6 { margin: 1.8rem 0 0.65rem; font-weight: 620; }
-p { margin: 1rem 0; }
-article > p:first-of-type {
-  margin-block: 0 2.4rem;
-  color: var(--muted);
-  font-size: 1.15rem;
-  line-height: 1.75;
-}
-a { color: var(--primary); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
-a:hover { text-decoration-thickness: 0.13em; }
-a:focus-visible, summary:focus-visible, button:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-ul, ol { padding-inline-start: 1.5rem; }
-li { padding-inline-start: 0.2rem; }
-li + li { margin-block-start: 0.35rem; }
-img { max-width: 100%; height: auto; }
-figure, table, pre { max-width: 100%; }
-figure { margin: 1.5rem 0; }
-figcaption { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }
-blockquote {
-  margin: 1.6rem 0;
-  padding: 0.9rem 1.2rem;
-  border-inline-start: 3px solid var(--primary);
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: var(--surface);
-  color: var(--muted);
-}
-blockquote p { margin: 0; }
-hr { margin-block: 2.5rem; border: 0; border-block-start: 1px solid var(--outline); }
-code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
-:not(pre) > code {
-  padding: 0.14em 0.38em;
-  border-radius: 0.35rem;
-  background: var(--surface-high);
-  color: var(--on-primary-container);
-  font-size: 0.9em;
-}
-pre {
-  position: relative;
-  overflow: auto;
-  margin: 1.25rem 0 0.5rem;
-  padding: 3.3rem 1.15rem 1.15rem;
-  border: 1px solid var(--outline);
-  border-radius: 1rem;
-  background: var(--surface-high);
-  line-height: 1.6;
-  tab-size: 2;
-}
-pre code { color: var(--text); white-space: pre; overflow-wrap: normal; }
-pre > code.miku-md2html-highlight .hljs-keyword,
-pre > code.miku-md2html-highlight .hljs-selector-tag,
-pre > code.miku-md2html-highlight .hljs-doctag { color: var(--syntax-keyword); }
-pre > code.miku-md2html-highlight .hljs-string,
-pre > code.miku-md2html-highlight .hljs-regexp { color: var(--syntax-string); }
-pre > code.miku-md2html-highlight .hljs-number,
-pre > code.miku-md2html-highlight .hljs-literal { color: var(--syntax-number); }
-pre > code.miku-md2html-highlight .hljs-title,
-pre > code.miku-md2html-highlight .hljs-section,
-pre > code.miku-md2html-highlight .hljs-type,
-pre > code.miku-md2html-highlight .hljs-built_in,
-pre > code.miku-md2html-highlight .hljs-attr,
-pre > code.miku-md2html-highlight .hljs-attribute,
-pre > code.miku-md2html-highlight .hljs-variable,
-pre > code.miku-md2html-highlight .hljs-name { color: var(--syntax-name); }
-pre > code.miku-md2html-highlight .hljs-comment,
-pre > code.miku-md2html-highlight .hljs-quote { color: var(--syntax-comment); }
-pre > code.miku-md2html-highlight .hljs-addition {
-  border-radius: 0.2em;
-  background: var(--syntax-addition-bg);
-  color: var(--syntax-addition);
-}
-pre > code.miku-md2html-highlight .hljs-deletion {
-  border-radius: 0.2em;
-  background: var(--syntax-deletion-bg);
-  color: var(--syntax-deletion);
-}
-pre > code.miku-md2html-highlight .hljs-strong { font-weight: 700; }
-pre > code.miku-md2html-highlight .hljs-emphasis { font-style: italic; }
-table {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  margin-block: 1.25rem;
-  border: 1px solid var(--outline);
-  border-radius: 0.85rem;
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-th, td {
-  min-width: 8rem;
-  padding: 0.75rem 0.9rem;
-  border-block-end: 1px solid var(--outline);
-  text-align: start;
-  vertical-align: top;
-}
-th { background: var(--surface); font-size: 0.9rem; font-weight: 650; }
-tr:last-child td { border-block-end: 0; }
-[data-miku-align="center"] { text-align: center; }
-[data-miku-align="right"] { text-align: right; }
-[data-miku-align="left"] { text-align: left; }
-input[type="checkbox"] { accent-color: var(--primary); }
-.miku-md2html-toc {
-  max-width: 54rem;
-  font-size: 0.9em;
-  line-height: 1.45;
-  margin: 0 auto 3.5rem;
-  padding: 1.1rem 1.35rem 1.2rem;
-  border: 1px solid var(--outline);
-  border-radius: 1rem;
-  background: var(--surface);
-}
-.miku-md2html-toc summary { color: var(--primary); cursor: pointer; font-weight: 650; letter-spacing: 0.01em; }
-.miku-md2html-toc ol { display: grid; gap: 0.2rem; margin: 0.75rem 0 0; padding-inline-start: 1.5rem; }
-.miku-md2html-toc li[data-level="2"] { margin-inline-start: 0; }
-.miku-md2html-toc li[data-level="3"] { margin-inline-start: 1.1rem; }
-.miku-md2html-toc li[data-level="4"] { margin-inline-start: 2.2rem; }
-.miku-md2html-toc li[data-level="5"] { margin-inline-start: 3.3rem; }
-.miku-md2html-toc li[data-level="6"] { margin-inline-start: 4.4rem; }
-.miku-md2html-copy {
-  position: absolute;
-  inset-block-start: 0.65rem;
-  inset-inline-end: 0.7rem;
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  padding: 0.55rem;
-  border: 1px solid var(--outline-strong);
-  border-radius: 50%;
-  background: var(--page);
-  color: var(--primary);
-  cursor: pointer;
-  font: inherit;
-}
-.miku-md2html-copy svg { display: block; width: 1.2rem; height: 1.2rem; fill: currentColor; }
-.miku-md2html-copy:hover { background: var(--primary-container); }
-.miku-md2html-copy-status { min-height: 1.5em; color: var(--muted); font-size: 0.9rem; }
-section[data-footnotes] {
-  margin-block-start: 3rem;
-  padding-block-start: 0.75rem;
-  border-block-start: 1px solid var(--outline);
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-@media (max-width: 600px) {
-  main { width: min(100% - 1.5rem, 64rem); padding-block-start: 1.6rem; }
-  .miku-md2html-toc { margin-block-end: 2.5rem; padding-inline: 1rem; }
-  article > p:first-of-type { font-size: 1.05rem; }
-  th, td { min-width: 7rem; padding: 0.65rem 0.75rem; }
-}
-
-@media print {
-  :root {
-    color-scheme: light;
-    --page: #ffffff;
-    --text: #111111;
-    --muted: #333333;
-    --surface: #ffffff;
-    --surface-high: #f4f4f4;
-    --outline: #b8b8b8;
-    --outline-strong: #666666;
-    --primary: #263b78;
-    --on-primary: #ffffff;
-    --primary-container: #e9edff;
-    --on-primary-container: #172453;
-    --focus: #263b78;
-    --syntax-keyword: #111111;
-    --syntax-string: #111111;
-    --syntax-number: #111111;
-    --syntax-name: #111111;
-    --syntax-comment: #333333;
-    --syntax-addition: #111111;
-    --syntax-addition-bg: transparent;
-    --syntax-deletion: #111111;
-    --syntax-deletion-bg: transparent;
-  }
-  body { background: #ffffff; }
-  main { width: 100%; padding: 0; }
-  .miku-md2html-copy, .miku-md2html-copy-status { display: none !important; }
-  .miku-md2html-toc { border-inline: 0; border-radius: 0; }
-  .miku-md2html-toc > ol { display: block !important; }
-  pre, table, blockquote { break-inside: avoid; }
-  a { color: inherit; }
-}
-
-@media screen {
-  :root[data-miku-theme="ember"] {
-    color-scheme: light;
-    --page: #faf9f5;
-    --text: #141413;
-    --muted: #595951;
-    --surface: #f0efe9;
-    --surface-high: #e8e6dc;
-    --outline: #cbc9bf;
-    --outline-strong: #77766d;
-    --primary: #a84b31;
-    --on-primary: #ffffff;
-    --primary-container: #f4ded5;
-    --on-primary-container: #512a20;
-    --focus: #85402c;
-    --syntax-keyword: #a84b31;
-    --syntax-string: #526b3c;
-    --syntax-number: #805827;
-    --syntax-name: #426c98;
-    --syntax-comment: #5f5f57;
-    --syntax-addition: #526b3c;
-    --syntax-addition-bg: #e9eee3;
-    --syntax-deletion: #a13f38;
-    --syntax-deletion-bg: #f4e5e0;
-    --ember-link: #426c98;
-  }
-  [data-miku-theme="ember"] h1 {
-    border-block-end: 3px solid #d97757;
-    padding-block-end: 0.45em;
-  }
-  [data-miku-theme="ember"] a,
-  [data-miku-theme="ember"] .miku-md2html-toc summary,
-  [data-miku-theme="ember"] :not(pre) > code { color: var(--ember-link); }
-  [data-miku-theme="ember"] .miku-md2html-toc { border-inline-start: 4px solid #6a9bcc; }
-  [data-miku-theme="ember"] blockquote { border-inline-start-color: #d97757; }
-}
-@media screen and (prefers-color-scheme: dark) {
-  :root[data-miku-theme="ember"] {
-    color-scheme: dark;
-    --page: #141413;
-    --text: #faf9f5;
-    --muted: #c3c1b8;
-    --surface: #242420;
-    --surface-high: #30302b;
-    --outline: #53534a;
-    --outline-strong: #aaa89c;
-    --primary: #e79a80;
-    --on-primary: #351c13;
-    --primary-container: #543328;
-    --on-primary-container: #f6e1d9;
-    --focus: #e79a80;
-    --syntax-keyword: #e79a80;
-    --syntax-string: #adbf95;
-    --syntax-number: #e2bc8c;
-    --syntax-name: #9ac1e6;
-    --syntax-comment: #b7b5aa;
-    --syntax-addition: #adbf95;
-    --syntax-addition-bg: #273426;
-    --syntax-deletion: #ecaaa3;
-    --syntax-deletion-bg: #452a27;
-    --ember-link: #9ac1e6;
-  }
-}
-
-@media screen {
+var themeCss = ':root {\n  color-scheme: light dark;\n  --page: #f8f8f5;\n  --text: #202124;\n  --muted: #5d606b;\n  --surface: #f0f1f4;\n  --surface-high: #e9ebf0;\n  --outline: #d6d9e2;\n  --outline-strong: #787d8a;\n  --primary: #5263a6;\n  --on-primary: #ffffff;\n  --primary-container: #e4e8ff;\n  --on-primary-container: #172453;\n  --focus: #31478f;\n  --syntax-keyword: #5263a6;\n  --syntax-string: #2f6b48;\n  --syntax-number: #805313;\n  --syntax-name: #6f4b85;\n  --syntax-comment: #5d606b;\n  --syntax-addition: #2f6b48;\n  --syntax-addition-bg: #e6f0e8;\n  --syntax-deletion: #993f43;\n  --syntax-deletion-bg: #f8e7e7;\n  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;\n  font-synthesis: none;\n  text-rendering: optimizeLegibility;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --page: #17191d;\n    --text: #e7e8ea;\n    --muted: #b9bdc7;\n    --surface: #24272d;\n    --surface-high: #2c3037;\n    --outline: #454a54;\n    --outline-strong: #9298a5;\n    --primary: #b4c2ff;\n    --on-primary: #202b55;\n    --primary-container: #394675;\n    --on-primary-container: #e0e5ff;\n    --focus: #c6d0ff;\n    --syntax-keyword: #b4c2ff;\n    --syntax-string: #a5d6ac;\n    --syntax-number: #e5c07b;\n    --syntax-name: #d9b4e7;\n    --syntax-comment: #b9bdc7;\n    --syntax-addition: #a5d6ac;\n    --syntax-addition-bg: #203c2c;\n    --syntax-deletion: #f0b1b5;\n    --syntax-deletion-bg: #462a2d;\n  }\n}\n\n* { box-sizing: border-box; }\nhtml { background: var(--page); color: var(--text); }\nbody {\n  margin: 0;\n  background: var(--page);\n  color: var(--text);\n  font-size: 1rem;\n  line-height: 1.8;\n}\nmain {\n  width: min(100% - 2.5rem, 64rem);\n  margin-inline: auto;\n  padding-block: clamp(2rem, 7vw, 5.5rem) 5rem;\n}\narticle { min-width: 0; max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; }\nh1, h2, h3, h4, h5, h6 { line-height: 1.28; scroll-margin-top: 1rem; text-wrap: pretty; }\nh1 {\n  margin: 0 0 1.15rem;\n  font-size: clamp(2.15rem, 6vw, 3.4rem);\n  font-weight: 680;\n  letter-spacing: -0.035em;\n  line-height: 1.16;\n}\nh2 {\n  margin: 3.5rem 0 1rem;\n  padding-block-end: 0.7rem;\n  border-block-end: 1px solid var(--outline);\n  font-size: clamp(1.45rem, 4vw, 1.9rem);\n  font-weight: 630;\n  letter-spacing: -0.02em;\n}\nh3 { margin: 2.25rem 0 0.75rem; color: var(--primary); font-size: 1.25rem; font-weight: 620; }\nh4, h5, h6 { margin: 1.8rem 0 0.65rem; font-weight: 620; }\np { margin: 1rem 0; }\narticle > p:first-of-type {\n  margin-block: 0 2.4rem;\n  color: var(--muted);\n  font-size: 1.15rem;\n  line-height: 1.75;\n}\na { color: var(--primary); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }\na:hover { text-decoration-thickness: 0.13em; }\na:focus-visible, summary:focus-visible, button:focus-visible {\n  outline: 3px solid var(--focus);\n  outline-offset: 3px;\n  border-radius: 0.25rem;\n}\nul, ol { padding-inline-start: 1.5rem; }\nli { padding-inline-start: 0.2rem; }\nli + li { margin-block-start: 0.35rem; }\nimg { max-width: 100%; height: auto; }\nfigure, table, pre { max-width: 100%; }\nfigure { margin: 1.5rem 0; }\nfigcaption { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }\nblockquote {\n  margin: 1.6rem 0;\n  padding: 0.9rem 1.2rem;\n  border-inline-start: 3px solid var(--primary);\n  border-radius: 0 0.75rem 0.75rem 0;\n  background: var(--surface);\n  color: var(--muted);\n}\nblockquote p { margin: 0; }\nhr { margin-block: 2.5rem; border: 0; border-block-start: 1px solid var(--outline); }\ncode, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }\n:not(pre) > code {\n  padding: 0.14em 0.38em;\n  border-radius: 0.35rem;\n  background: var(--surface-high);\n  color: var(--on-primary-container);\n  font-size: 0.9em;\n}\npre {\n  position: relative;\n  overflow: auto;\n  margin: 1.25rem 0 0.5rem;\n  padding: 3.3rem 1.15rem 1.15rem;\n  border: 1px solid var(--outline);\n  border-radius: 1rem;\n  background: var(--surface-high);\n  line-height: 1.6;\n  tab-size: 2;\n}\npre code { color: var(--text); white-space: pre; overflow-wrap: normal; }\npre > code.miku-md2html-highlight .hljs-keyword,\npre > code.miku-md2html-highlight .hljs-selector-tag,\npre > code.miku-md2html-highlight .hljs-doctag { color: var(--syntax-keyword); }\npre > code.miku-md2html-highlight .hljs-string,\npre > code.miku-md2html-highlight .hljs-regexp { color: var(--syntax-string); }\npre > code.miku-md2html-highlight .hljs-number,\npre > code.miku-md2html-highlight .hljs-literal { color: var(--syntax-number); }\npre > code.miku-md2html-highlight .hljs-title,\npre > code.miku-md2html-highlight .hljs-section,\npre > code.miku-md2html-highlight .hljs-type,\npre > code.miku-md2html-highlight .hljs-built_in,\npre > code.miku-md2html-highlight .hljs-attr,\npre > code.miku-md2html-highlight .hljs-attribute,\npre > code.miku-md2html-highlight .hljs-variable,\npre > code.miku-md2html-highlight .hljs-name { color: var(--syntax-name); }\npre > code.miku-md2html-highlight .hljs-comment,\npre > code.miku-md2html-highlight .hljs-quote { color: var(--syntax-comment); }\npre > code.miku-md2html-highlight .hljs-addition {\n  border-radius: 0.2em;\n  background: var(--syntax-addition-bg);\n  color: var(--syntax-addition);\n}\npre > code.miku-md2html-highlight .hljs-deletion {\n  border-radius: 0.2em;\n  background: var(--syntax-deletion-bg);\n  color: var(--syntax-deletion);\n}\npre > code.miku-md2html-highlight .hljs-strong { font-weight: 700; }\npre > code.miku-md2html-highlight .hljs-emphasis { font-style: italic; }\ntable {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  overflow-x: auto;\n  margin-block: 1.25rem;\n  border: 1px solid var(--outline);\n  border-radius: 0.85rem;\n  border-collapse: collapse;\n  border-spacing: 0;\n}\nth, td {\n  min-width: 8rem;\n  padding: 0.75rem 0.9rem;\n  border-block-end: 1px solid var(--outline);\n  text-align: start;\n  vertical-align: top;\n}\nth { background: var(--surface); font-size: 0.9rem; font-weight: 650; }\ntr:last-child td { border-block-end: 0; }\n[data-miku-align="center"] { text-align: center; }\n[data-miku-align="right"] { text-align: right; }\n[data-miku-align="left"] { text-align: left; }\ninput[type="checkbox"] { accent-color: var(--primary); }\n.miku-md2html-toc {\n  max-width: 54rem;\n  font-size: 0.9em;\n  line-height: 1.45;\n  margin: 0 auto 3.5rem;\n  padding: 1.1rem 1.35rem 1.2rem;\n  border: 1px solid var(--outline);\n  border-radius: 1rem;\n  background: var(--surface);\n}\n.miku-md2html-toc summary { color: var(--primary); cursor: pointer; font-weight: 650; letter-spacing: 0.01em; }\n.miku-md2html-toc ol { display: grid; gap: 0.2rem; margin: 0.75rem 0 0; padding-inline-start: 1.5rem; }\n.miku-md2html-toc li[data-level="2"] { margin-inline-start: 0; }\n.miku-md2html-toc li[data-level="3"] { margin-inline-start: 1.1rem; }\n.miku-md2html-toc li[data-level="4"] { margin-inline-start: 2.2rem; }\n.miku-md2html-toc li[data-level="5"] { margin-inline-start: 3.3rem; }\n.miku-md2html-toc li[data-level="6"] { margin-inline-start: 4.4rem; }\n.miku-md2html-copy {\n  position: absolute;\n  inset-block-start: 0.65rem;\n  inset-inline-end: 0.7rem;\n  display: grid;\n  width: 2.5rem;\n  height: 2.5rem;\n  place-items: center;\n  padding: 0.55rem;\n  border: 1px solid var(--outline-strong);\n  border-radius: 50%;\n  background: var(--page);\n  color: var(--primary);\n  cursor: pointer;\n  font: inherit;\n}\n.miku-md2html-copy svg { display: block; width: 1.2rem; height: 1.2rem; fill: currentColor; }\n.miku-md2html-copy:hover { background: var(--primary-container); }\n.miku-md2html-copy-status { min-height: 1.5em; color: var(--muted); font-size: 0.9rem; }\nsection[data-footnotes] {\n  margin-block-start: 3rem;\n  padding-block-start: 0.75rem;\n  border-block-start: 1px solid var(--outline);\n  color: var(--muted);\n  font-size: 0.92rem;\n}\n\n@media (max-width: 600px) {\n  main { width: min(100% - 1.5rem, 64rem); padding-block-start: 1.6rem; }\n  .miku-md2html-toc { margin-block-end: 2.5rem; padding-inline: 1rem; }\n  article > p:first-of-type { font-size: 1.05rem; }\n  th, td { min-width: 7rem; padding: 0.65rem 0.75rem; }\n}\n\n@media print {\n  :root {\n    color-scheme: light;\n    --page: #ffffff;\n    --text: #111111;\n    --muted: #333333;\n    --surface: #ffffff;\n    --surface-high: #f4f4f4;\n    --outline: #b8b8b8;\n    --outline-strong: #666666;\n    --primary: #263b78;\n    --on-primary: #ffffff;\n    --primary-container: #e9edff;\n    --on-primary-container: #172453;\n    --focus: #263b78;\n    --syntax-keyword: #111111;\n    --syntax-string: #111111;\n    --syntax-number: #111111;\n    --syntax-name: #111111;\n    --syntax-comment: #333333;\n    --syntax-addition: #111111;\n    --syntax-addition-bg: transparent;\n    --syntax-deletion: #111111;\n    --syntax-deletion-bg: transparent;\n  }\n  body { background: #ffffff; }\n  main { width: 100%; padding: 0; }\n  .miku-md2html-copy, .miku-md2html-copy-status { display: none !important; }\n  .miku-md2html-toc { border-inline: 0; border-radius: 0; }\n  .miku-md2html-toc > ol { display: block !important; }\n  pre, table, blockquote { break-inside: avoid; }\n  a { color: inherit; }\n}';
+var themeOverrides = { "ember": '@media screen {\n  :root[data-miku-theme="ember"] {\n    color-scheme: light;\n    --page: #faf9f5;\n    --text: #141413;\n    --muted: #595951;\n    --surface: #f0efe9;\n    --surface-high: #e8e6dc;\n    --outline: #cbc9bf;\n    --outline-strong: #77766d;\n    --primary: #a84b31;\n    --on-primary: #ffffff;\n    --primary-container: #f4ded5;\n    --on-primary-container: #512a20;\n    --focus: #85402c;\n    --syntax-keyword: #a84b31;\n    --syntax-string: #526b3c;\n    --syntax-number: #805827;\n    --syntax-name: #426c98;\n    --syntax-comment: #5f5f57;\n    --syntax-addition: #526b3c;\n    --syntax-addition-bg: #e9eee3;\n    --syntax-deletion: #a13f38;\n    --syntax-deletion-bg: #f4e5e0;\n    --ember-link: #426c98;\n  }\n  [data-miku-theme="ember"] h1 {\n    border-block-end: 3px solid #d97757;\n    padding-block-end: 0.45em;\n  }\n  [data-miku-theme="ember"] a,\n  [data-miku-theme="ember"] .miku-md2html-toc summary,\n  [data-miku-theme="ember"] :not(pre) > code { color: var(--ember-link); }\n  [data-miku-theme="ember"] .miku-md2html-toc { border-inline-start: 4px solid #6a9bcc; }\n  [data-miku-theme="ember"] blockquote { border-inline-start-color: #d97757; }\n}\n@media screen and (prefers-color-scheme: dark) {\n  :root[data-miku-theme="ember"] {\n    color-scheme: dark;\n    --page: #141413;\n    --text: #faf9f5;\n    --muted: #c3c1b8;\n    --surface: #242420;\n    --surface-high: #30302b;\n    --outline: #53534a;\n    --outline-strong: #aaa89c;\n    --primary: #e79a80;\n    --on-primary: #351c13;\n    --primary-container: #543328;\n    --on-primary-container: #f6e1d9;\n    --focus: #e79a80;\n    --syntax-keyword: #e79a80;\n    --syntax-string: #adbf95;\n    --syntax-number: #e2bc8c;\n    --syntax-name: #9ac1e6;\n    --syntax-comment: #b7b5aa;\n    --syntax-addition: #adbf95;\n    --syntax-addition-bg: #273426;\n    --syntax-deletion: #ecaaa3;\n    --syntax-deletion-bg: #452a27;\n    --ember-link: #9ac1e6;\n  }\n}', "harbor": `@media screen {
   :root[data-miku-theme="harbor"] {
     color-scheme: light;
     --page: #ffffff;
@@ -44821,7 +44482,7 @@ section[data-footnotes] {
   [data-miku-theme="harbor"] blockquote { border-radius: 0; background: #f1f6ff; border-color: #4382cf; }
   [data-miku-theme="harbor"] table { border-radius: 0; }
   [data-miku-theme="harbor"] th { background: #dbeaff; color: #173b70; }
-}`;
+}`, "tint": '@media screen {\n  :root[data-miku-theme="tint"] {\n    --page: #ffffff;\n    --text: #1f2328;\n    --muted: #59636e;\n    --outline: #d1d9e0;\n    --outline-strong: #59636e;\n    --surface: #f6f8fa;\n    --surface-high: #eff1f3;\n    --primary: #0969da;\n    --focus: #0969da;\n    --primary-container: #ddf4ff;\n    --on-primary-container: #0550ae;\n    --syntax-keyword: #cf222e;\n    --syntax-string: #0550ae;\n    --syntax-number: #953800;\n    --syntax-name: #8250df;\n    --syntax-comment: #59636e;\n    --syntax-addition: #1a7f37;\n    --syntax-addition-bg: #dafbe1;\n    --syntax-deletion: #a40e26;\n    --syntax-deletion-bg: #ffebe9;\n  }\n  :root[data-miku-theme="tint"] :is(h1, h2) {\n    border-bottom: 1px solid var(--outline);\n    padding-bottom: .32em;\n  }\n  :root[data-miku-theme="tint"] h2::before {\n    content: "";\n    display: inline-block;\n    width: .22em;\n    height: .88em;\n    background: var(--primary);\n    border-radius: 3px;\n    margin-inline-end: .45em;\n    vertical-align: -.02em;\n  }\n  :root[data-miku-theme="tint"] h3 {\n    color: var(--text);\n  }\n  :root[data-miku-theme="tint"] blockquote {\n    background: color-mix(in srgb, var(--syntax-name) 7%, var(--page));\n    border: 0;\n    border-inline-start: 4px solid var(--syntax-name);\n    color: var(--text);\n    padding: .8em 1em;\n    border-radius: 0 6px 6px 0;\n  }\n  :root[data-miku-theme="tint"] :not(pre) > code {\n    background: var(--surface-high);\n    color: var(--syntax-string);\n  }\n  :root[data-miku-theme="tint"] :is(th, pre, .miku-md2html-toc) {\n    background: var(--surface);\n    color: var(--text);\n  }\n  :root[data-miku-theme="tint"] article li li {\n    color: var(--text);\n  }\n  :root[data-miku-theme="tint"] article li:has(> input:checked, > p > input:checked) {\n    color: var(--syntax-addition);\n  }\n  :root[data-miku-theme="tint"] input[type="checkbox"]:checked {\n    accent-color: var(--syntax-addition);\n  }\n}\n\n@media screen and (prefers-color-scheme: dark) {\n  :root[data-miku-theme="tint"] {\n    --page: #0d1117;\n    --text: #e6edf3;\n    --muted: #9198a1;\n    --outline: #3d444d;\n    --outline-strong: #9198a1;\n    --surface: #151b23;\n    --surface-high: #252c35;\n    --primary: #4493f8;\n    --focus: #4493f8;\n    --primary-container: #172b46;\n    --on-primary-container: #79c0ff;\n    --syntax-keyword: #ff7b72;\n    --syntax-string: #79c0ff;\n    --syntax-number: #ffa657;\n    --syntax-name: #d2a8ff;\n    --syntax-comment: #9198a1;\n    --syntax-addition: #3fb950;\n    --syntax-addition-bg: #132b20;\n    --syntax-deletion: #ff7b72;\n    --syntax-deletion-bg: #382023;\n  }\n}' };
 var viewerScript = "(() => {\n  const isJapanese = /^ja(?:-|$)/i.test(document.documentElement.lang);\n  const labels = isJapanese\n    ? { copy: '\u30B3\u30FC\u30C9\u3092\u30B3\u30D4\u30FC', copied: '\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F\u3002', manual: '\u30B3\u30FC\u30C9\u3092\u9078\u629E\u3057\u307E\u3057\u305F\u3002\u624B\u52D5\u3067\u30B3\u30D4\u30FC\u3057\u3066\u304F\u3060\u3055\u3044\u3002' }\n    : { copy: 'Copy code', copied: 'Copied.', manual: 'Code selected. Copy it manually.' };\n\n  for (const pre of document.querySelectorAll('pre')) {\n    const code = pre.querySelector(':scope > code');\n    if (!code) continue;\n    const button = document.createElement('button');\n    button.type = 'button';\n    button.className = 'miku-md2html-copy';\n    button.setAttribute('aria-label', labels.copy);\n    button.title = labels.copy;\n    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n    icon.setAttribute('viewBox', '0 0 24 24');\n    icon.setAttribute('aria-hidden', 'true');\n    icon.setAttribute('focusable', 'false');\n    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n    path.setAttribute('d', 'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z');\n    icon.append(path);\n    button.append(icon);\n    const status = document.createElement('span');\n    status.className = 'miku-md2html-copy-status';\n    status.setAttribute('aria-live', 'polite');\n    button.addEventListener('click', async () => {\n      try {\n        if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');\n        await navigator.clipboard.writeText(code.textContent ?? '');\n        status.textContent = labels.copied;\n      } catch {\n        const selection = document.getSelection();\n        const range = document.createRange();\n        range.selectNodeContents(code);\n        selection?.removeAllRanges();\n        selection?.addRange(range);\n        status.textContent = labels.manual;\n      }\n    });\n    pre.prepend(button);\n    pre.after(status);\n  }\n})();";
 
 // src/ts/core/html-document.ts
@@ -44847,7 +44508,10 @@ function renderDocument(article, metadata, toc, imageMode, theme = "default", so
   const first = article.children[firstIndex];
   const tocAfterH1 = Boolean(toc) && first?.type === "element" && first.tagName === "h1";
   const articleHtml = tocAfterH1 ? `${renderArticleFragment(article.children.slice(0, firstIndex + 1))}${toc}${renderArticleFragment(article.children.slice(firstIndex + 1))}` : renderArticleFragment(article.children);
-  const css2 = themeCss.trimEnd().replace(/<\/style/gi, "<\\/style");
+  const selectedCss = theme === "default" ? themeCss : `${themeCss}
+
+${themeOverrides[theme]}`;
+  const css2 = selectedCss.trimEnd().replace(/<\/style/gi, "<\\/style");
   const script = `
 ${viewerScript.trim()}
 `.replace(/<\/script/gi, "<\\/script");
@@ -50874,8 +50538,8 @@ function validateRequest(request, diagnostics) {
     return void 0;
   }
   const theme = options.theme === void 0 ? "default" : options.theme;
-  if (theme !== "default" && theme !== "ember" && theme !== "harbor") {
-    addDiagnostic(diagnostics, "error", "E_OPTIONS", "theme must be default, ember, or harbor.");
+  if (theme !== "default" && theme !== "ember" && theme !== "harbor" && theme !== "tint") {
+    addDiagnostic(diagnostics, "error", "E_OPTIONS", "theme must be default, ember, harbor, or tint.");
   }
   const imageMode = options.imageMode === void 0 ? "reference" : options.imageMode;
   if (imageMode !== "reference" && imageMode !== "embed") {
@@ -50968,7 +50632,7 @@ async function convertMarkdownToHtml(request) {
 
 // src/ts/index.ts
 var productName = "miku-md2html";
-var version = "0.7.3";
+var version = "0.7.4";
 
 // src/ts/cli/args.ts
 var CliUsageError = class extends Error {
@@ -51023,7 +50687,7 @@ Options:
   --lang <tag>             Set the document language (default: ja).
   --asset-root <directory> Allow local image files under this directory.
   --image-mode <mode>      reference (default) or embed local raster images.
-  --theme <name>           default, ember, or harbor (default: default).
+  --theme <name>           default, ember, harbor, or tint (default: default).
   --no-toc                 Omit the generated table of contents.
   --preserve-front-matter  Include source YAML in an HTML head comment.
   --toc-depth <n>           Include headings through level n (1\u20136, default: 6).
@@ -51089,7 +50753,7 @@ function parseArgs(argv) {
   const lang = values.get("--lang");
   if (lang !== void 0 && !isValidLanguageTag(lang.trim())) throw new CliUsageError("--lang must be an ASCII language tag such as ja or en-US.");
   const theme = values.get("--theme") ?? "default";
-  if (theme !== "default" && theme !== "ember" && theme !== "harbor") throw new CliUsageError("--theme must be default, ember, or harbor.");
+  if (theme !== "default" && theme !== "ember" && theme !== "harbor" && theme !== "tint") throw new CliUsageError("--theme must be default, ember, harbor, or tint.");
   const imageMode = values.get("--image-mode") ?? "reference";
   if (imageMode !== "reference" && imageMode !== "embed") throw new CliUsageError("--image-mode must be reference or embed.");
   const tocDepthText = values.get("--toc-depth");

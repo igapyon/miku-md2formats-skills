@@ -9,10 +9,10 @@ are based there. Use Node.js by default and Java when requested.
 
 | Requested output | Node.js CLI (default) | Java CLI | Notes |
 | --- | --- | --- | --- |
-| `.html` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2html-0.7.3.mjs" input.md --out output.html` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2html-java-0.7.3.jar" input.md --out output.html` | Local raster images are referenced by default; add `--image-mode embed` to embed them. Remote images are rejected. Check the selected CLI's `--help` for backend-specific details. |
+| `.html` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2html-0.7.4.mjs" input.md --out output.html` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2html-java-0.7.4.jar" input.md --out output.html` | Local raster images are referenced by default; add `--image-mode embed` to embed them. Remote images are rejected. Check the selected CLI's `--help` for backend-specific details. |
 | `.docx` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2docx-1.1.0.mjs" input.md --out output.docx --summary` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2docx-java-1.1.0.jar" input.md --out output.docx --summary` | Editable Word structure; local images resolve relative to the Markdown file. `--summary` reports conversion diagnostics, including missing images. Check the selected CLI's `--help` for backend-specific options. |
-| `.xlsx` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2xlsx-0.10.0.mjs" input.md --out output.xlsx` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2xlsx-java-0.10.0.jar" input.md --out output.xlsx` | Practical workbook structure; successful conversion is silent. Values are written as text; formulas/charts/drawings are not generated. Java `0.10.0` may remove literal underscores; use Node.js when those must be preserved. |
-| `.pptx` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2pptx-0.7.0.mjs" input.md --out output.pptx` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2pptx-java-0.7.0.jar" input.md --out output.pptx` | Editable slide structure; headings level 1 and 2 start slides. Local supported images may be embedded. |
+| `.xlsx` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2xlsx-1.0.1.mjs" input.md --out output.xlsx` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2xlsx-java-0.10.0.jar" input.md --out output.xlsx` | Practical workbook structure; successful conversion is silent. Table values are written as text; the Node.js backend can embed supported local images. Java `0.10.0` may remove literal underscores; use Node.js when those must be preserved. |
+| `.pptx` | `node "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2pptx-0.8.1.mjs" input.md --out output.pptx` | `java -jar "/absolute/path/to/igapyon-miku-md2formats/runtime/miku-md2pptx-java-0.7.0.jar" input.md --out output.pptx` | Editable slide structure; headings level 1 and 2 start slides. Local supported images may be embedded. |
 
 ## Selection Rules
 
@@ -35,9 +35,7 @@ are based there. Use Node.js by default and Java when requested.
    executing a conversion.
 
 For HTML, an initial theme request such as “generate with Harbor” maps to
-`--theme harbor` for either backend. The accepted values are `default`,
-`ember`, and `harbor`. When unspecified, let the CLI use its default. Readers
-can switch themes from the Theme menu with JavaScript enabled.
+`--theme harbor`, or `--theme tint` for either backend. The accepted values are `default`, `ember`, `harbor`, and `tint`. When unspecified, let the CLI use its default.
 
 For normal conversion, create only the primary requested output. Add options
 such as `--template`, `--title`, `--sheet-mode`, or `--asset-root` only when
