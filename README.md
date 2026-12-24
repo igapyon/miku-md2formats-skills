@@ -70,7 +70,7 @@ npm run build
 ```
 
 `npm run build` runs the tests, checks the bundled CLI versions, and creates
-`bundle/igapyon-miku-md2formats-skills-0.7.4.zip`. GitHub Actions repeats the
+`bundle/igapyon-miku-md2formats-skills-0.7.5.zip`. GitHub Actions repeats the
 build on Node.js 22 and 24 with Java 8 available. The release workflow attaches
 the versioned ZIP to a published GitHub Release.
 

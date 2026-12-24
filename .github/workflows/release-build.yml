@@ -27,6 +27,8 @@ jobs:
 
       - name: Setup Java
         uses: actions/setup-java@v6
+        env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
         with:
           distribution: temurin
           java-version: "8"
