@@ -84,7 +84,9 @@ additional file.
 - HTML embeds its CSS, viewer JavaScript, and SVG. Local raster images are
   referenced by default; use `--image-mode embed` when the user needs them
   embedded in the HTML. Remote images are rejected. Use `--asset-root` when
-  local images outside the Markdown file's directory are needed.
+  local images outside the Markdown file's directory are needed. For an explicit
+  initial theme request, pass `--theme default`, `--theme ember`, or
+  `--theme harbor` to the selected HTML CLI.
 - DOCX, XLSX, and PPTX generation preserves practical document structure; it
   does not promise pixel-perfect layout reconstruction.
 - Java XLSX `0.10.0` can remove literal underscores from plain text. Use the

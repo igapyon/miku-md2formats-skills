@@ -1,14 +1,14 @@
 {
   "name": "miku-md2formats-skills",
-  "version": "0.6.0",
+  "version": "0.7.3",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "skillRuntimeArtifacts": [
-    "runtime/miku-md2html-0.6.0.mjs",
-    "runtime/miku-md2html-java-0.6.0.jar",
+    "runtime/miku-md2html-0.7.3.mjs",
+    "runtime/miku-md2html-java-0.7.3.jar",
     "runtime/miku-md2docx-1.1.0.mjs",
     "runtime/miku-md2docx-java-1.1.0.jar",
     "runtime/miku-md2xlsx-0.10.0.mjs",
