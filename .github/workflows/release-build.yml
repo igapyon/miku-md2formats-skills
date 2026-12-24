@@ -30,7 +30,7 @@ jobs:
         env:
           NODE_OPTIONS: --dns-result-order=ipv4first
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: "8"
 
       - name: Setup Node.js
