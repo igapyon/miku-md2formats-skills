@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 // scripts/lib/cli-support.mjs
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
-import path2 from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
+import { basename, dirname, isAbsolute, resolve } from "node:path";
+import { mkdir } from "node:fs/promises";
 
 // dist/core.js
 import { default as default2 } from "node:path";
@@ -480,10 +480,10 @@ var VFile = class {
    * @returns {undefined}
    *   Nothing.
    */
-  set basename(basename) {
-    assertNonEmpty(basename, "basename");
-    assertPart(basename, "basename");
-    this.path = default2.join(this.dirname || "", basename);
+  set basename(basename2) {
+    assertNonEmpty(basename2, "basename");
+    assertPart(basename2, "basename");
+    this.path = default2.join(this.dirname || "", basename2);
   }
   /**
    * Get the parent path (example: `'~'`).
@@ -504,9 +504,9 @@ var VFile = class {
    * @returns {undefined}
    *   Nothing.
    */
-  set dirname(dirname) {
+  set dirname(dirname2) {
     assertPath(this.basename, "dirname");
-    this.path = default2.join(dirname || "", this.basename);
+    this.path = default2.join(dirname2 || "", this.basename);
   }
   /**
    * Get the extname (including dot) (example: `'.js'`).
@@ -563,13 +563,13 @@ var VFile = class {
    * @returns {undefined}
    *   Nothing.
    */
-  set path(path22) {
-    if (isUrl(path22)) {
-      path22 = fileURLToPath(path22);
+  set path(path2) {
+    if (isUrl(path2)) {
+      path2 = fileURLToPath(path2);
     }
-    assertNonEmpty(path22, "path");
-    if (this.path !== path22) {
-      this.history.push(path22);
+    assertNonEmpty(path2, "path");
+    if (this.path !== path2) {
+      this.history.push(path2);
     }
   }
   /**
@@ -820,8 +820,8 @@ var VFile = class {
     if (typeof this.value === "string") {
       return this.value;
     }
-    const decoder2 = new TextDecoder(encoding || void 0);
-    return decoder2.decode(this.value);
+    const decoder = new TextDecoder(encoding || void 0);
+    return decoder.decode(this.value);
   }
 };
 function assertPart(part, name) {
@@ -836,8 +836,8 @@ function assertNonEmpty(part, name) {
     throw new Error("`" + name + "` cannot be empty");
   }
 }
-function assertPath(path22, name) {
-  if (!path22) {
+function assertPath(path2, name) {
+  if (!path2) {
     throw new Error("Setting `" + name + "` requires `path` to be set too");
   }
 }
@@ -1101,7 +1101,7 @@ var Processor = class _Processor extends CallableInstance {
     assertParser("process", this.parser || this.Parser);
     assertCompiler("process", this.compiler || this.Compiler);
     return done ? executor(void 0, done) : new Promise(executor);
-    function executor(resolve, reject) {
+    function executor(resolve2, reject) {
       const realFile = vfile(file);
       const parseTree = (
         /** @type {HeadTree extends undefined ? Node : HeadTree} */
@@ -1132,8 +1132,8 @@ var Processor = class _Processor extends CallableInstance {
       function realDone(error, file2) {
         if (error || !file2) {
           reject(error);
-        } else if (resolve) {
-          resolve(file2);
+        } else if (resolve2) {
+          resolve2(file2);
         } else {
           ok(done, "`done` is defined if `resolve` is not");
           done(void 0, file2);
@@ -1235,7 +1235,7 @@ var Processor = class _Processor extends CallableInstance {
       file = void 0;
     }
     return done ? executor(void 0, done) : new Promise(executor);
-    function executor(resolve, reject) {
+    function executor(resolve2, reject) {
       ok(
         typeof file !== "function",
         "`file` can\u2019t be a `done` anymore, we checked"
@@ -1249,8 +1249,8 @@ var Processor = class _Processor extends CallableInstance {
         );
         if (error) {
           reject(error);
-        } else if (resolve) {
-          resolve(resultingTree);
+        } else if (resolve2) {
+          resolve2(resultingTree);
         } else {
           ok(done, "`done` is defined if `resolve` is not");
           done(void 0, resultingTree, file2);
@@ -1911,7 +1911,7 @@ function transformGfmAutolinkLiterals(tree) {
     { ignore: ["link", "linkReference"] }
   );
 }
-function findUrl(_, protocol, domain2, path22, match) {
+function findUrl(_, protocol, domain2, path2, match) {
   let prefix = "";
   if (!previous(match)) {
     return false;
@@ -1924,7 +1924,7 @@ function findUrl(_, protocol, domain2, path22, match) {
   if (!isCorrectDomain(domain2)) {
     return false;
   }
-  const parts = splitUrl(domain2 + path22);
+  const parts = splitUrl(domain2 + path2);
   if (!parts[0]) return false;
   const result = {
     type: "link",
@@ -2162,17 +2162,17 @@ function markdownTable(table, options) {
   while (++rowIndex < table.length) {
     const row2 = [];
     const sizes2 = [];
-    let columnIndex2 = -1;
+    let columnIndex3 = -1;
     if (table[rowIndex].length > mostCellsPerRow) {
       mostCellsPerRow = table[rowIndex].length;
     }
-    while (++columnIndex2 < table[rowIndex].length) {
-      const cell = serialize(table[rowIndex][columnIndex2]);
+    while (++columnIndex3 < table[rowIndex].length) {
+      const cell = serialize(table[rowIndex][columnIndex3]);
       if (settings.alignDelimiters !== false) {
         const size = stringLength(cell);
-        sizes2[columnIndex2] = size;
-        if (longestCellByColumn[columnIndex2] === void 0 || size > longestCellByColumn[columnIndex2]) {
-          longestCellByColumn[columnIndex2] = size;
+        sizes2[columnIndex3] = size;
+        if (longestCellByColumn[columnIndex3] === void 0 || size > longestCellByColumn[columnIndex3]) {
+          longestCellByColumn[columnIndex3] = size;
         }
       }
       row2.push(cell);
@@ -2180,22 +2180,22 @@ function markdownTable(table, options) {
     cellMatrix[rowIndex] = row2;
     sizeMatrix[rowIndex] = sizes2;
   }
-  let columnIndex = -1;
+  let columnIndex2 = -1;
   if (typeof align === "object" && "length" in align) {
-    while (++columnIndex < mostCellsPerRow) {
-      alignments[columnIndex] = toAlignment(align[columnIndex]);
+    while (++columnIndex2 < mostCellsPerRow) {
+      alignments[columnIndex2] = toAlignment(align[columnIndex2]);
     }
   } else {
     const code3 = toAlignment(align);
-    while (++columnIndex < mostCellsPerRow) {
-      alignments[columnIndex] = code3;
+    while (++columnIndex2 < mostCellsPerRow) {
+      alignments[columnIndex2] = code3;
     }
   }
-  columnIndex = -1;
+  columnIndex2 = -1;
   const row = [];
   const sizes = [];
-  while (++columnIndex < mostCellsPerRow) {
-    const code3 = alignments[columnIndex];
+  while (++columnIndex2 < mostCellsPerRow) {
+    const code3 = alignments[columnIndex2];
     let before = "";
     let after = "";
     if (code3 === 99) {
@@ -2208,17 +2208,17 @@ function markdownTable(table, options) {
     }
     let size = settings.alignDelimiters === false ? 1 : Math.max(
       1,
-      longestCellByColumn[columnIndex] - before.length - after.length
+      longestCellByColumn[columnIndex2] - before.length - after.length
     );
     const cell = before + "-".repeat(size) + after;
     if (settings.alignDelimiters !== false) {
       size = before.length + size + after.length;
-      if (size > longestCellByColumn[columnIndex]) {
-        longestCellByColumn[columnIndex] = size;
+      if (size > longestCellByColumn[columnIndex2]) {
+        longestCellByColumn[columnIndex2] = size;
       }
-      sizes[columnIndex] = size;
+      sizes[columnIndex2] = size;
     }
-    row[columnIndex] = cell;
+    row[columnIndex2] = cell;
   }
   cellMatrix.splice(1, 0, row);
   sizeMatrix.splice(1, 0, sizes);
@@ -2227,15 +2227,15 @@ function markdownTable(table, options) {
   while (++rowIndex < cellMatrix.length) {
     const row2 = cellMatrix[rowIndex];
     const sizes2 = sizeMatrix[rowIndex];
-    columnIndex = -1;
+    columnIndex2 = -1;
     const line = [];
-    while (++columnIndex < mostCellsPerRow) {
-      const cell = row2[columnIndex] || "";
+    while (++columnIndex2 < mostCellsPerRow) {
+      const cell = row2[columnIndex2] || "";
       let before = "";
       let after = "";
       if (settings.alignDelimiters !== false) {
-        const size = longestCellByColumn[columnIndex] - (sizes2[columnIndex] || 0);
-        const code3 = alignments[columnIndex];
+        const size = longestCellByColumn[columnIndex2] - (sizes2[columnIndex2] || 0);
+        const code3 = alignments[columnIndex2];
         if (code3 === 114) {
           before = " ".repeat(size);
         } else if (code3 === 99) {
@@ -2250,12 +2250,12 @@ function markdownTable(table, options) {
           after = " ".repeat(size);
         }
       }
-      if (settings.delimiterStart !== false && !columnIndex) {
+      if (settings.delimiterStart !== false && !columnIndex2) {
         line.push("|");
       }
       if (settings.padding !== false && // Don’t add the opening space if we’re not aligning and the cell is
       // empty: there will be a closing space.
-      !(settings.alignDelimiters === false && cell === "") && (settings.delimiterStart !== false || columnIndex)) {
+      !(settings.alignDelimiters === false && cell === "") && (settings.delimiterStart !== false || columnIndex2)) {
         line.push(" ");
       }
       if (settings.alignDelimiters !== false) {
@@ -2268,7 +2268,7 @@ function markdownTable(table, options) {
       if (settings.padding !== false) {
         line.push(" ");
       }
-      if (settings.delimiterEnd !== false || columnIndex !== mostCellsPerRow - 1) {
+      if (settings.delimiterEnd !== false || columnIndex2 !== mostCellsPerRow - 1) {
         line.push("|");
       }
     }
@@ -6004,10 +6004,10 @@ function resolveAll(constructs2, events, context) {
   const called = [];
   let index2 = -1;
   while (++index2 < constructs2.length) {
-    const resolve = constructs2[index2].resolveAll;
-    if (resolve && !called.includes(resolve)) {
-      events = resolve(events, context);
-      called.push(resolve);
+    const resolve2 = constructs2[index2].resolveAll;
+    if (resolve2 && !called.includes(resolve2)) {
+      events = resolve2(events, context);
+      called.push(resolve2);
     }
   }
   return events;
@@ -11458,192 +11458,693 @@ function remarkParse(options) {
     });
   }
 }
-function parseMarkdown(markdown) {
-  return unified().use(remarkParse).use(remarkGfm).parse(markdown);
+function collectImageRefs(node2) {
+  if (!node2) {
+    return [];
+  }
+  const refs = [];
+  if (node2.type === "image" && typeof node2.url === "string") {
+    refs.push({
+      alt: typeof node2.alt === "string" ? node2.alt : "",
+      path: node2.url
+    });
+  }
+  for (const child of node2.children ?? []) {
+    refs.push(...collectImageRefs(child));
+  }
+  return refs;
 }
 function extractText(node2) {
   if (!node2) {
     return "";
   }
+  if (node2.type === "image") {
+    const alt = typeof node2.alt === "string" ? node2.alt : "";
+    const url = typeof node2.url === "string" ? node2.url : "";
+    return url ? `![${alt}](${url})` : alt;
+  }
+  if (node2.type === "link") {
+    const label = Array.isArray(node2.children) ? node2.children.map((child) => extractText(child)).join("") : "";
+    const url = typeof node2.url === "string" ? node2.url : "";
+    if (label === url) {
+      return label;
+    }
+    return url ? `[${label}](${url})` : label;
+  }
   if (typeof node2.value === "string") {
     return node2.value;
   }
   if (Array.isArray(node2.children)) {
-    return node2.children.map((child) => extractText(child)).join(node2.type === "paragraph" ? "" : " ");
+    return node2.children.map((child) => extractText(child)).join("");
   }
   return "";
 }
-function extractTextRuns(node2) {
-  if (!node2) {
-    return [];
+function linkedCellFromChildren(children) {
+  const linkNodes = children.filter((child) => child.type === "link");
+  if (linkNodes.length !== 1) {
+    return void 0;
   }
-  if (node2.type === "link" && typeof node2.url === "string") {
-    const text5 = extractText(node2);
-    return text5 ? [{ text: text5, href: node2.url }] : [];
+  const link2 = linkNodes[0];
+  const linkIndex = children.indexOf(link2);
+  const before = children.slice(0, linkIndex).map((child) => extractText(child)).join("");
+  const after = children.slice(linkIndex + 1).map((child) => extractText(child)).join("");
+  const label = Array.isArray(link2.children) ? link2.children.map((child) => extractText(child)).join("") : "";
+  const url = typeof link2.url === "string" ? link2.url : "";
+  if (!url || before.trim()) {
+    return void 0;
   }
-  if (typeof node2.value === "string") {
-    return node2.value ? [{ text: node2.value }] : [];
+  const internalLocation = after.match(/^\s*\(([^()]+![A-Z]{1,3}\d+)\)\s*$/);
+  if (url.startsWith("#") && internalLocation) {
+    return {
+      value: label,
+      hyperlink: { target: internalLocation[1], kind: "internal" }
+    };
   }
-  if (Array.isArray(node2.children)) {
-    const runs = [];
-    for (const [index2, child] of node2.children.entries()) {
-      if (index2 > 0 && node2.type !== "paragraph" && runs.length > 0) {
-        runs.push({ text: " " });
-      }
-      runs.push(...extractTextRuns(child));
+  if (!after.trim() && isExternalLinkTarget(url)) {
+    return {
+      value: label,
+      hyperlink: { target: url, kind: "external" }
+    };
+  }
+  return void 0;
+}
+function isExternalLinkTarget(url) {
+  return /^[a-z][a-z0-9+.-]*:/i.test(url);
+}
+function richCellFromChildren(children, fallback) {
+  const runs = mergeRichTextRuns(inlineRichTextRuns(children));
+  if (!runs.length) {
+    return { value: fallback };
+  }
+  const value = runs.map((run) => run.text).join("");
+  return hasRichTextStyle(runs) || value !== fallback ? { value, richTextRuns: runs } : { value };
+}
+function inlineRichTextRuns(children, state = {}) {
+  const runs = [];
+  let underline = Boolean(state.underline);
+  for (const child of children) {
+    if (!child) {
+      continue;
     }
-    return runs;
+    if (child.type === "html") {
+      const html2 = String(child.value ?? "").trim().toLowerCase();
+      if (/^<br\s*\/?>$/.test(html2)) {
+        runs.push(richTextRun("\n", { ...state, underline }));
+      } else if (html2 === "<ins>") {
+        underline = true;
+      } else if (html2 === "</ins>") {
+        underline = false;
+      } else {
+        runs.push(richTextRun(String(child.value ?? ""), { ...state, underline }));
+      }
+      continue;
+    }
+    if (child.type === "text") {
+      runs.push(richTextRun(String(child.value ?? ""), { ...state, underline }));
+      continue;
+    }
+    if (child.type === "break") {
+      runs.push(richTextRun("\n", { ...state, underline }));
+      continue;
+    }
+    if (child.type === "strong") {
+      runs.push(...inlineRichTextRuns(child.children ?? [], { ...state, underline, bold: true }));
+      continue;
+    }
+    if (child.type === "emphasis") {
+      runs.push(...inlineRichTextRuns(child.children ?? [], { ...state, underline, italic: true }));
+      continue;
+    }
+    if (child.type === "delete") {
+      runs.push(...inlineRichTextRuns(child.children ?? [], { ...state, underline, strike: true }));
+      continue;
+    }
+    if (child.type === "link") {
+      runs.push(richTextRun(extractText(child), { ...state, underline }));
+      continue;
+    }
+    if (Array.isArray(child.children)) {
+      runs.push(...inlineRichTextRuns(child.children, { ...state, underline }));
+      continue;
+    }
+    if (typeof child.value === "string") {
+      runs.push(richTextRun(child.value, { ...state, underline }));
+    }
   }
-  return [];
+  return runs;
 }
-function normalizeLine(value) {
-  return value.replace(/\s+/g, " ").trim();
+function richTextRun(text5, state) {
+  return {
+    text: text5,
+    ...state.bold ? { bold: true } : {},
+    ...state.italic ? { italic: true } : {},
+    ...state.strike ? { strike: true } : {},
+    ...state.underline ? { underline: true } : {}
+  };
 }
-function normalizeRuns(runs) {
+function mergeRichTextRuns(runs) {
   const merged = [];
   for (const run of runs) {
-    const text5 = run.text.replace(/\s+/g, " ");
-    if (!text5) {
+    if (!run.text) {
       continue;
     }
     const previous3 = merged[merged.length - 1];
-    if (previous3 && previous3.href === run.href) {
-      previous3.text += text5;
+    if (previous3 && Boolean(previous3.bold) === Boolean(run.bold) && Boolean(previous3.italic) === Boolean(run.italic) && Boolean(previous3.strike) === Boolean(run.strike) && Boolean(previous3.underline) === Boolean(run.underline)) {
+      previous3.text += run.text;
     } else {
-      merged.push(run.href ? { text: text5, href: run.href } : { text: text5 });
+      merged.push({ ...run });
     }
   }
-  const joined = merged.map((run) => run.text).join("").trim();
-  if (!joined) {
+  return merged;
+}
+function hasRichTextStyle(runs) {
+  return runs.some((run) => run.bold || run.italic || run.strike || run.underline);
+}
+function extractCell(node2) {
+  const children = inlineChildren(node2);
+  return linkedCellFromChildren(children) ?? richCellFromChildren(children, extractText(node2));
+}
+function inlineChildren(node2) {
+  if (!Array.isArray(node2?.children)) {
     return [];
   }
-  let trimStart = merged.findIndex((run) => run.text.trimStart().length > 0);
-  if (trimStart < 0) {
-    return [];
+  if (node2.children.length === 1 && node2.children[0]?.type === "paragraph" && Array.isArray(node2.children[0].children)) {
+    return node2.children[0].children;
   }
-  merged.splice(0, trimStart);
-  trimStart = 0;
-  merged[trimStart].text = merged[trimStart].text.trimStart();
-  merged[merged.length - 1].text = merged[merged.length - 1].text.trimEnd();
-  return merged.filter((run) => run.text.length > 0);
+  return node2.children;
 }
-function textBlockFromRuns(runs, prefix = "") {
-  const normalized = normalizeRuns(runs);
-  if (normalized.length === 0) {
-    return [];
+function parseMarkdown(markdown) {
+  return unified().use(remarkParse).use(remarkGfm).parse(markdown);
+}
+function styleRoleForTableCell(rowIndex, headerRow, tableStyle) {
+  return headerRow && rowIndex === 0 ? "tableHeader" : tableStyle === "plain" ? "normal" : "tableCell";
+}
+function repairEscapedPipeCells(values, expectedColumns) {
+  if (expectedColumns < 1 || values.length <= expectedColumns) {
+    return values;
   }
-  const prefixedRuns = prefix ? [{ text: prefix }, ...normalized] : normalized;
-  return [{ kind: "text", text: prefixedRuns.map((run) => run.text).join(""), runs: prefixedRuns }];
-}
-function parseSpeakerNotesHtml(value) {
-  const match = value.match(/^\s*<!--\s*speaker-notes(?::|\s)([\s\S]*?)-->\s*$/i);
-  if (!match) {
-    return [];
-  }
-  return match[1].split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => [{ text: line }]);
-}
-function tableRows(node2) {
-  const rows = Array.isArray(node2.children) ? node2.children : [];
-  return rows.map((row) => {
-    const cells = Array.isArray(row.children) ? row.children : [];
-    return cells.map((cell) => {
-      const runs = normalizeRuns(extractTextRuns(cell));
-      return { text: runs.map((run) => run.text).join(""), runs };
-    });
-  }).filter((row) => row.length > 0);
-}
-function listBlocks(node2, depth = 0) {
-  const blocks = [];
-  const items = Array.isArray(node2.children) ? node2.children : [];
-  for (const item of items) {
-    const children = Array.isArray(item.children) ? item.children : [];
-    const runs = [];
-    for (const child of children) {
-      if (child.type === "list") {
-        continue;
-      }
-      runs.push(...extractTextRuns(child));
+  const repaired = [];
+  for (let index2 = 0; index2 < values.length; index2 += 1) {
+    let value = values[index2];
+    while (value.endsWith("\\") && repaired.length + (values.length - index2) > expectedColumns && index2 + 1 < values.length) {
+      index2 += 1;
+      value = `${value}| ${values[index2].replace(/^\s+/, "")}`;
     }
-    const normalized = normalizeRuns(runs);
-    if (normalized.length > 0) {
-      const prefix = `${"  ".repeat(depth)}- `;
-      blocks.push({ kind: "text", text: `${prefix}${normalized.map((run) => run.text).join("")}`, runs: [{ text: prefix }, ...normalized] });
-    }
-    for (const child of children) {
-      if (child.type === "list") {
-        blocks.push(...listBlocks(child, depth + 1));
-      }
-    }
+    repaired.push(value);
   }
-  return blocks;
+  return repaired;
 }
-function nodeBlocks(node2) {
-  switch (node2.type) {
-    case "image":
-      return [{
-        kind: "image",
-        altText: typeof node2.alt === "string" ? node2.alt : "",
-        url: typeof node2.url === "string" ? node2.url : ""
-      }];
-    case "paragraph":
-      if (Array.isArray(node2.children) && node2.children.length === 1 && node2.children[0]?.type === "image") {
-        return nodeBlocks(node2.children[0]);
-      }
-      return textBlockFromRuns(extractTextRuns(node2));
-    case "list":
-      return listBlocks(node2);
-    case "code":
-      return String(node2.value ?? "").split(/\r?\n/).map((line) => ({ kind: "text", text: `    ${line}`, runs: [{ text: `    ${line}` }] }));
-    case "blockquote":
-      return (node2.children ?? []).flatMap((child) => nodeBlocks(child).map(
-        (block) => block.kind === "text" ? { kind: "text", text: `> ${block.text}`, runs: [{ text: "> " }, ...block.runs] } : block
-      ));
-    case "table":
-      return [{ kind: "table", rows: tableRows(node2) }];
-    case "thematicBreak":
-      return [{ kind: "text", text: "---", runs: [{ text: "---" }] }];
-    default: {
-      const text5 = normalizeLine(extractText(node2));
-      return text5 ? [{ kind: "text", text: text5, runs: [{ text: text5 }] }] : [];
-    }
-  }
+function tableRows(node2, headerRow, tableStyle) {
+  const rawRows = (node2.children ?? []).map((row) => (row.children ?? []).map((cell) => {
+    const content3 = extractCell(cell);
+    return { ...content3, value: content3.value.trim() };
+  }));
+  const expectedColumns = rawRows[0]?.length ?? 0;
+  return rawRows.map((row, rowIndex) => ({
+    kind: "table",
+    cells: repairEscapedPipeCells(row.map((cell) => cell.value), expectedColumns).map((value, index2) => {
+      const sourceCell = row[index2];
+      const richTextRuns = sourceCell?.richTextRuns && sourceCell.value === value ? sourceCell.richTextRuns : void 0;
+      return {
+        value,
+        hyperlink: sourceCell?.hyperlink,
+        richTextRuns,
+        styleRole: styleRoleForTableCell(rowIndex, headerRow, tableStyle)
+      };
+    })
+  }));
 }
-function markdownToSlides(markdown, options = {}) {
-  const tree = parseMarkdown(markdown);
-  const slides = [];
-  let current;
-  function ensureSlide() {
-    if (!current) {
-      current = { title: options.title ?? "Markdown deck", blocks: [], notes: [] };
-      slides.push(current);
-    }
-    return current;
+function paragraphTableRows(text5, headerRow, tableStyle) {
+  const lines = text5.split(/\r?\n/).filter((line) => line.trim());
+  if (lines.length < 2 || !isMarkdownTableSeparator(lines[1])) {
+    return void 0;
   }
-  for (const node2 of tree.children ?? []) {
-    if (node2.type === "heading" && (node2.depth === 1 || node2.depth === 2)) {
-      current = { title: normalizeLine(extractText(node2)) || "Untitled slide", blocks: [], notes: [] };
-      slides.push(current);
+  const rawRows = [lines[0], ...lines.slice(2)].map((line) => splitMarkdownTableLine(line).map(unescapeMarkdownTableCell));
+  const expectedColumns = rawRows[0]?.length ?? 0;
+  if (expectedColumns < 1 || rawRows.some((row) => row.length !== expectedColumns)) {
+    return void 0;
+  }
+  return rawRows.map((row, rowIndex) => ({
+    kind: "table",
+    cells: row.map((value) => ({
+      value: value.replace(/<br\s*\/?>/gi, "\n"),
+      styleRole: styleRoleForTableCell(rowIndex, headerRow, tableStyle)
+    }))
+  }));
+}
+function splitMarkdownTableLine(line) {
+  const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  const cells = [];
+  let cell = "";
+  for (let index2 = 0; index2 < trimmed.length; index2 += 1) {
+    const char = trimmed[index2];
+    if (char === "|" && trimmed[index2 - 1] !== "\\") {
+      cells.push(cell.trim());
+      cell = "";
       continue;
     }
-    if (node2.type === "html" && typeof node2.value === "string") {
-      const notes = parseSpeakerNotesHtml(node2.value);
-      if (notes.length > 0) {
-        ensureSlide().notes.push(...notes);
-        continue;
+    cell += char;
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+function isMarkdownTableSeparator(line) {
+  const cells = splitMarkdownTableLine(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+}
+function unescapeMarkdownTableCell(value) {
+  return value.replace(/\\([\\`*{}[\]()#+\-.!_|~])/g, "$1");
+}
+function blankRow() {
+  return { kind: "blank", cells: [{ value: "" }] };
+}
+function textRow(kind, value, styleRole = "normal") {
+  return { kind, cells: [{ value, styleRole }] };
+}
+function headingStyleRole(depth) {
+  switch (depth) {
+    case 1:
+      return "heading1";
+    case 2:
+      return "heading2";
+    case 3:
+      return "heading3";
+    case 4:
+      return "heading4";
+    case 5:
+      return "heading5";
+    default:
+      return "heading6";
+  }
+}
+function imageRow(value, imageRefs) {
+  return { kind: "image", cells: [{ value, styleRole: "normal" }], imageRefs };
+}
+function quoteText(value) {
+  return value.split(/\r?\n/).map((line) => `> ${line}`).join("\n");
+}
+function listItemText(item) {
+  const parts = [];
+  for (const child of item.children ?? []) {
+    if (child.type === "paragraph") {
+      parts.push(extractText(child).trim());
+    }
+  }
+  return parts.filter(Boolean).join(" ");
+}
+function listRow(value, depth) {
+  return {
+    kind: "list",
+    cells: [
+      ...Array.from({ length: depth }, () => ({ value: "", styleRole: "normal" })),
+      { value, styleRole: "normal" }
+    ]
+  };
+}
+function appendListRows(rows, node2, depth = 0) {
+  const ordered = Boolean(node2.ordered);
+  let index2 = Number(node2.start ?? 1);
+  for (const item of node2.children ?? []) {
+    const marker = ordered ? `${index2}.` : "-";
+    const text5 = listItemText(item);
+    if (text5) {
+      rows.push(listRow(`${marker} ${text5}`, depth));
+    }
+    for (const child of item.children ?? []) {
+      if (child.type === "list") {
+        appendListRows(rows, child, depth + 1);
       }
     }
-    const blocks = nodeBlocks(node2);
-    if (blocks.length > 0) {
-      ensureSlide().blocks.push(...blocks);
+    index2 += 1;
+  }
+}
+function blockToRows(node2, options) {
+  switch (node2.type) {
+    case "heading":
+      return [textRow(node2.depth === 1 ? "title" : "heading", extractText(node2).trim(), headingStyleRole(node2.depth))];
+    case "paragraph": {
+      const cell = extractCell(node2);
+      const text5 = cell.value.trim();
+      if (!text5) {
+        return [];
+      }
+      const table = paragraphTableRows(text5, options.headerRow, options.tableStyle);
+      if (table) {
+        return table;
+      }
+      const imageRefs = collectImageRefs(node2);
+      return imageRefs.length ? [imageRow(text5, imageRefs)] : [{ kind: "paragraph", cells: [{ ...cell, value: text5, styleRole: "normal" }] }];
+    }
+    case "list": {
+      const rows = [];
+      appendListRows(rows, node2);
+      return rows;
+    }
+    case "blockquote":
+      return (node2.children ?? []).flatMap((child) => blockToRows(child, options)).map((row) => ({
+        ...row,
+        kind: row.kind === "table" ? row.kind : "paragraph",
+        cells: row.cells.map((cell, index2) => ({
+          ...cell,
+          value: index2 === 0 ? quoteText(cell.value) : cell.value
+        }))
+      }));
+    case "table":
+      return tableRows(node2, options.headerRow, options.tableStyle);
+    case "code":
+      return [textRow("code", String(node2.value ?? ""), "code")];
+    case "html": {
+      const text5 = String(node2.value ?? "").trim();
+      return text5 ? [textRow("paragraph", text5)] : [];
+    }
+    case "thematicBreak":
+      return [textRow("separator", "", "separator")];
+    default:
+      return [];
+  }
+}
+var MIN_COLUMN_WIDTH = 10;
+var MAX_COLUMN_WIDTH = 48;
+var TEXT_BLOCK_MIN_WIDTH = 28;
+var CODE_BLOCK_MIN_WIDTH = 32;
+function minimumWidthForRow(row) {
+  switch (row.kind) {
+    case "paragraph":
+    case "list":
+    case "heading":
+    case "title":
+      return TEXT_BLOCK_MIN_WIDTH;
+    case "code":
+      return CODE_BLOCK_MIN_WIDTH;
+    default:
+      return MIN_COLUMN_WIDTH;
+  }
+}
+function computeColumnHints(rows) {
+  const hints = [];
+  for (const row of rows) {
+    const rowMinimum = minimumWidthForRow(row);
+    row.cells.forEach((cell, index2) => {
+      const minimum = index2 === 0 ? rowMinimum : MIN_COLUMN_WIDTH;
+      const width = Math.min(Math.max([...cell.value].length + 2, minimum), MAX_COLUMN_WIDTH);
+      hints[index2] = Math.max(hints[index2] ?? 0, width);
+    });
+  }
+  return hints.length ? hints : [16];
+}
+function buildSheets(tree, options) {
+  if (options.sheetMode !== "heading") {
+    const name = options.title ?? "Sheet1";
+    const rows = [];
+    for (const child of tree.children ?? []) {
+      appendBlockRows(rows, child, options);
+    }
+    return [finalizeSheet({ name: sanitizeSheetName(name), rows })];
+  }
+  const usedNames = /* @__PURE__ */ new Set();
+  const sheets = [];
+  let current = { name: uniqueSheetName(options.title ?? "Sheet1", usedNames), rows: [] };
+  const prefaceRows = [];
+  let hasSplit = false;
+  for (const child of tree.children ?? []) {
+    const rows = blockToRows(child, options);
+    if (child.type === "heading" && child.depth === options.sheetHeadingDepth) {
+      if (hasSplit && current.rows.length) {
+        sheets.push(finalizeSheet(current));
+      }
+      current = { name: uniqueSheetName(extractText(child), usedNames), rows: hasSplit ? [] : [...prefaceRows] };
+      current.rows.push(...rows);
+      hasSplit = true;
+      continue;
+    }
+    if (hasSplit) {
+      appendRows(current.rows, child, rows);
+    } else {
+      appendRows(prefaceRows, child, rows);
     }
   }
-  if (slides.length === 0) {
-    slides.push({ title: options.title ?? "Markdown deck", blocks: [], notes: [] });
+  if (hasSplit && (current.rows.length || sheets.length === 0)) {
+    sheets.push(finalizeSheet(current));
+  } else if (!hasSplit) {
+    sheets.push(finalizeSheet({ ...current, rows: prefaceRows }));
   }
-  if (options.title && slides[0]) {
-    slides[0].title = options.title;
+  return sheets;
+}
+function appendBlockRows(rows, child, options) {
+  appendRows(rows, child, blockToRows(child, options));
+}
+function appendRows(target, child, rows) {
+  if (child.type === "heading" && shouldInsertBlankBeforeHeading(target)) {
+    target.push(blankRow());
   }
-  return slides;
+  target.push(...rows);
+}
+function shouldInsertBlankBeforeHeading(rows) {
+  if (!rows.length) {
+    return false;
+  }
+  const previous3 = rows[rows.length - 1];
+  return previous3.kind !== "blank" && previous3.kind !== "heading" && previous3.kind !== "title";
+}
+function sanitizeSheetName(name) {
+  const sanitized = name.replace(/[\[\]:*?/\\]/g, " ").replace(/\s+/g, " ").trim();
+  return (sanitized || "Sheet").slice(0, 31);
+}
+function uniqueSheetName(base, used) {
+  const clean = sanitizeSheetName(base);
+  let candidate = clean;
+  let suffix = 2;
+  while (used.has(candidate)) {
+    const tail = ` ${suffix}`;
+    candidate = `${clean.slice(0, 31 - tail.length)}${tail}`;
+    suffix += 1;
+  }
+  used.add(candidate);
+  return candidate;
+}
+function finalizeSheet(sheet) {
+  const rows = sheet.rows.length ? sheet.rows : [blankRow()];
+  return {
+    ...sheet,
+    rows,
+    columnHints: computeColumnHints(rows)
+  };
+}
+var EXCEL_MAX_ROW = 1048576;
+var EXCEL_MAX_COLUMN = 16384;
+function isBookMarker(value) {
+  return /^Book:\s*/i.test(value);
+}
+function looksLikeSheetMarker(value) {
+  return /^Sheet\s*:/i.test(value);
+}
+function parseSheetMarker(value) {
+  const match = value.match(/^Sheet:\s*(.+?)\s*$/i);
+  return match?.[1];
+}
+function looksLikeTableMarker(value) {
+  return /^Table\s*:/i.test(value);
+}
+function parseTableMarker(value) {
+  const match = value.match(/^Table:\s*\d+\s*\(([A-Z]+)(\d+)-([A-Z]+)(\d+)\)\s*$/i);
+  if (!match) {
+    return void 0;
+  }
+  const startRow = Number(match[2]) - 1;
+  const startCol = columnIndex(match[1]);
+  const endRow = Number(match[4]) - 1;
+  const endCol = columnIndex(match[3]);
+  if (startRow < 0 || startRow >= EXCEL_MAX_ROW || startCol < 0 || startCol >= EXCEL_MAX_COLUMN || endRow < startRow || endRow >= EXCEL_MAX_ROW || endCol < startCol || endCol >= EXCEL_MAX_COLUMN) {
+    return void 0;
+  }
+  return { startRow, startCol, endRow, endCol };
+}
+function columnIndex(value) {
+  let result = 0;
+  for (const character of value.toUpperCase()) {
+    result = result * 26 + character.charCodeAt(0) - 64;
+  }
+  return result - 1;
+}
+function buildXlsx2mdDialectSheets(tree, options) {
+  const usedNames = /* @__PURE__ */ new Set();
+  const sheets = [];
+  const prefaceRows = [];
+  let current;
+  let pendingTableRange;
+  for (const child of tree.children ?? []) {
+    const headingText = child.type === "heading" ? extractText(child).trim() : "";
+    if (pendingTableRange && child.type !== "table") {
+      throw dialectSyntaxError(child, "A Table: marker must be followed immediately by a Markdown table.");
+    }
+    if (child.type === "heading" && child.depth === 1 && isBookMarker(headingText)) {
+      continue;
+    }
+    if (child.type === "heading" && child.depth === 2) {
+      const sheetName = parseSheetMarker(headingText);
+      if (sheetName !== void 0) {
+        if (current) {
+          sheets.push(finalizeSheet(current));
+        }
+        current = {
+          name: uniqueSheetName(sheetName, usedNames),
+          rows: sheets.length === 0 ? prefaceRows.splice(0) : []
+        };
+        pendingTableRange = void 0;
+        continue;
+      }
+      if (looksLikeSheetMarker(headingText)) {
+        throw dialectSyntaxError(child, "Invalid Sheet: marker. Expected: ## Sheet: <name>");
+      }
+    }
+    if (child.type === "heading" && child.depth === 3) {
+      const tableRange = parseTableMarker(headingText);
+      if (tableRange) {
+        pendingTableRange = tableRange;
+        continue;
+      }
+      if (looksLikeTableMarker(headingText)) {
+        throw dialectSyntaxError(child, "Invalid Table: marker. Expected: ### Table: N (A1-C4)");
+      }
+    }
+    const targetRows = current?.rows ?? prefaceRows;
+    const rows = blockToRows(child, options);
+    if (child.type === "table" && pendingTableRange) {
+      placeTableRows(targetRows, rows, pendingTableRange, options);
+      pendingTableRange = void 0;
+      continue;
+    }
+    pendingTableRange = void 0;
+    appendFlowRows(targetRows, child, rows);
+  }
+  if (pendingTableRange) {
+    throw new Error("Invalid miku-xlsx2md dialect: a Table: marker at end of input has no Markdown table.");
+  }
+  if (current) {
+    sheets.push(finalizeSheet(current));
+  } else {
+    sheets.push(finalizeSheet({
+      name: sanitizeSheetName(options.title ?? "Sheet1"),
+      rows: prefaceRows
+    }));
+  }
+  return sheets;
+}
+function placeTableRows(target, rows, range, options) {
+  const declaredHeight = range.endRow - range.startRow + 1;
+  const declaredWidth = range.endCol - range.startCol + 1;
+  const rowCount = Math.max(rows.length, declaredHeight);
+  const displacedRows = displaceFlowRowsFromTableBand(target, range.startRow, rowCount);
+  overlayTableRows(target, rows, range, rowCount, declaredWidth, options);
+  appendDisplacedFlowRows(target, displacedRows);
+}
+function displaceFlowRowsFromTableBand(target, startRow, rowCount) {
+  const displacedRows = [];
+  for (let offset = 0; offset < rowCount; offset += 1) {
+    const rowIndex = startRow + offset;
+    const existing = target[rowIndex];
+    if (existing && existing.kind !== "blank" && existing.kind !== "table") {
+      displacedRows.push(existing);
+      target[rowIndex] = blankRow();
+    }
+  }
+  return displacedRows;
+}
+function overlayTableRows(target, rows, range, rowCount, declaredWidth, options) {
+  for (let offset = 0; offset < rowCount; offset += 1) {
+    const rowIndex = range.startRow + offset;
+    while (target.length <= rowIndex) {
+      target.push(blankRow());
+    }
+    const existing = target[rowIndex];
+    const cells = [...existing.cells];
+    while (cells.length < range.startCol) {
+      cells.push(emptyCell());
+    }
+    const sourceCells = rows[offset]?.cells ?? [];
+    const columnCount = Math.max(sourceCells.length, declaredWidth);
+    for (let columnOffset = 0; columnOffset < columnCount; columnOffset += 1) {
+      cells[range.startCol + columnOffset] = sourceCells[columnOffset] ?? {
+        value: "",
+        styleRole: styleRoleForTableCell(offset, options.headerRow, options.tableStyle)
+      };
+    }
+    target[rowIndex] = { ...existing, kind: "table", cells };
+  }
+}
+function appendDisplacedFlowRows(target, displacedRows) {
+  target.push(...displacedRows);
+}
+function appendFlowRows(target, child, rows) {
+  if (child.type === "heading" && rows.length > 0 && target.length > 0) {
+    const previous3 = target[target.length - 1];
+    if (previous3.kind !== "blank" && previous3.kind !== "heading" && previous3.kind !== "title") {
+      target.push(blankRow());
+    }
+  }
+  target.push(...rows);
+}
+function emptyCell() {
+  return { value: "", styleRole: "normal" };
+}
+function dialectSyntaxError(child, message) {
+  const line = child.position?.start?.line;
+  const location = Number.isInteger(line) ? ` at Markdown line ${line}` : "";
+  return new Error(`Invalid miku-xlsx2md dialect${location}: ${message}`);
+}
+function markdownToWorkbook(markdown, options = {}) {
+  const tree = parseMarkdown(markdown);
+  const headerRow = options.headerRow ?? true;
+  const tableStyle = options.tableStyle ?? "bordered";
+  const sheetHeadingDepth = options.sheetHeadingDepth ?? 1;
+  const buildOptions = {
+    headerRow,
+    tableStyle,
+    sheetMode: options.sheetMode,
+    sheetHeadingDepth,
+    title: options.title
+  };
+  const sheets = options.inputDialect === "miku-xlsx2md" ? buildXlsx2mdDialectSheets(tree, buildOptions) : buildSheets(tree, buildOptions);
+  return { sheets: normalizeInternalHyperlinkTargets(sheets), imageAssets: options.imageAssets, templateXlsx: options.templateXlsx };
+}
+function normalizeInternalHyperlinkTargets(sheets) {
+  const sheetNames = new Set(sheets.map((sheet) => sheet.name));
+  return sheets.map((sheet) => ({
+    ...sheet,
+    rows: sheet.rows.map((row) => ({
+      ...row,
+      cells: row.cells.map((cell) => {
+        if (cell.hyperlink?.kind !== "internal") {
+          return cell;
+        }
+        const match = cell.hyperlink.target.match(/^([^!]+)!(.+)$/);
+        if (!match || sheetNames.has(unquoteSheetName(match[1]))) {
+          return cell;
+        }
+        const xlsx2mdSheetName = `Sheet ${unquoteSheetName(match[1])}`;
+        if (!sheetNames.has(xlsx2mdSheetName)) {
+          return cell;
+        }
+        return {
+          ...cell,
+          hyperlink: {
+            ...cell.hyperlink,
+            target: `${quoteSheetName(xlsx2mdSheetName)}!${match[2]}`
+          }
+        };
+      })
+    }))
+  }));
+}
+function unquoteSheetName(name) {
+  const trimmed = name.trim();
+  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  return trimmed;
+}
+function quoteSheetName(name) {
+  return /^[A-Za-z0-9_]+$/.test(name) ? name : `'${name.replace(/'/g, "''")}'`;
 }
 var textEncoder = new TextEncoder();
 var textDecoder = new TextDecoder();
@@ -11676,8 +12177,8 @@ function concatBytes(parts) {
 function asBytes(data) {
   return typeof data === "string" ? textEncoder.encode(data) : data;
 }
-function createDiagnostic(severity, code3, message, path22) {
-  return path22 === void 0 ? { severity, code: code3, message } : { severity, code: code3, message, path: path22 };
+function createDiagnostic(severity, code3, message, path2) {
+  return path2 === void 0 ? { severity, code: code3, message } : { severity, code: code3, message, path: path2 };
 }
 function normalizeOpcPartPath(partPath) {
   const withoutHash = partPath.split("#", 1)[0] ?? "";
@@ -11715,6 +12216,11 @@ function sanitizeXmlText(value) {
     /[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,
     ""
   );
+}
+function buildOpcContentTypesXml(contentTypes2) {
+  const defaults = contentTypes2.defaults.map((item) => `<Default Extension="${escapeXmlAttribute(item.extension)}" ContentType="${escapeXmlAttribute(item.contentType)}"/>`).join("");
+  const overrides = contentTypes2.overrides.map((item) => `<Override PartName="/${escapeXmlAttribute(normalizeOpcPartPath(item.partName))}" ContentType="${escapeXmlAttribute(item.contentType)}"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">${defaults}${overrides}</Types>`;
 }
 function buildOpcRelationshipsXml(relationships) {
   const rels = relationships.map((relationship) => {
@@ -11783,6 +12289,14 @@ function writeZipPackage(entries, options = {}) {
   const centralDirectory = concatBytes(centralParts);
   const end = buildEndOfCentralDirectory(prepared.length, centralDirectory.length, offset);
   return concatBytes([...localParts, centralDirectory, end]);
+}
+function getZipEntry(entries, entryPath) {
+  const normalized = normalizeOpcPartPath(entryPath);
+  return entries.find((entry) => entry.path === normalized);
+}
+function getZipTextEntry(entries, entryPath) {
+  const entry = getZipEntry(entries, entryPath);
+  return entry === void 0 ? void 0 : textDecoder.decode(entry.data);
 }
 function prepareZipEntries(entries, options) {
   const timestamp = options.timestamp ?? FIXED_TIMESTAMP;
@@ -11913,12 +12427,12 @@ function readCentralDirectory(data, diagnostics) {
     const commentLength = readUint16(data, offset + 32);
     const localHeaderOffset = readUint32(data, offset + 42);
     const nameStart = offset + 46;
-    const path22 = textDecoder.decode(data.slice(nameStart, nameStart + fileNameLength));
+    const path2 = textDecoder.decode(data.slice(nameStart, nameStart + fileNameLength));
     if (method !== 0 && method !== 8) {
-      diagnostics.push(createDiagnostic("error", "zip.compression.unsupported", `Unsupported ZIP compression method: ${method}`, path22));
+      diagnostics.push(createDiagnostic("error", "zip.compression.unsupported", `Unsupported ZIP compression method: ${method}`, path2));
     } else {
       entries.push({
-        path: normalizeOpcPartPath(path22),
+        path: normalizeOpcPartPath(path2),
         method,
         flags,
         crc,
@@ -11966,778 +12480,755 @@ function getNodeZlib() {
   }
   throw new Error("Node zlib is required for synchronous ZIP deflate operations. Use stored entries, readZipPackageAsync with DecompressionStream, or inject an async inflater.");
 }
-function createZip(entries) {
-  return writeZipPackage(
-    entries.map((entry) => ({ ...entry, compression: "deflate" }))
+var IMAGE_PREVIEW_COLUMNS = 3;
+var IMAGE_PREVIEW_ROWS = 6;
+function xml(value) {
+  return sanitizeXmlText2(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function sanitizeXmlText2(value) {
+  return value.replace(
+    /[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,
+    ""
   );
 }
-function readZipEntries(data) {
-  const result = readZipPackage(data);
-  const error = result.diagnostics.find((diagnostic) => diagnostic.severity === "error");
-  if (error) {
-    throw new Error(`Template PPTX is not a readable ZIP package: ${error.message}`);
-  }
-  return new Map(result.entries.map((entry) => [entry.path, entry.data]));
+function inlineTextXml(value) {
+  const sanitized = sanitizeXmlText2(value);
+  const preserve = sanitized.length === 0 || /^\s|\s$/.test(sanitized) || /[\n\r\t]/.test(sanitized);
+  const attribute = preserve ? ` xml:space="preserve"` : "";
+  return `<t${attribute}>${xml(sanitized)}</t>`;
 }
-function collectDiagnostics(slides, options) {
-  const diagnostics = [];
-  for (const slide of slides) {
-    for (const block of slide.blocks) {
-      if (block.kind === "text" && block.text.includes("<") && block.text.includes(">")) {
-        diagnostics.push({
-          severity: "warning",
-          code: "possible-raw-html-text",
-          message: "Raw HTML-like text was emitted as plain slide text.",
-          ...options.sourcePath ? { source: options.sourcePath } : {}
-        });
-      }
+function columnName(index2) {
+  let value = index2 + 1;
+  let name = "";
+  while (value > 0) {
+    const remainder = (value - 1) % 26;
+    name = String.fromCharCode(65 + remainder) + name;
+    value = Math.floor((value - 1) / 26);
+  }
+  return name;
+}
+function drawingXml(drawing) {
+  const anchors = drawing.images.map((image2, imageIndex) => {
+    const row = image2.rowIndex;
+    const col = 1;
+    return `<xdr:twoCellAnchor editAs="oneCell">
+<xdr:from><xdr:col>${col}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${row}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
+<xdr:to><xdr:col>${col + IMAGE_PREVIEW_COLUMNS}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${row + image2.previewRows}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
+<xdr:pic>
+<xdr:nvPicPr><xdr:cNvPr id="${imageIndex + 1}" name="${xml(image2.alt || image2.path)}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
+<xdr:blipFill><a:blip r:embed="${image2.relationshipId}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
+<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>
+</xdr:pic>
+<xdr:clientData/>
+</xdr:twoCellAnchor>`;
+  }).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+${anchors}
+</xdr:wsDr>`;
+}
+function drawingRelsXml(drawing) {
+  const relationships = drawing.images.map((image2) => `<Relationship Id="${image2.relationshipId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${image2.mediaPath}"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${relationships}
+</Relationships>`;
+}
+function readUint16Be(data, offset) {
+  return (data[offset] ?? 0) << 8 | (data[offset + 1] ?? 0);
+}
+function readUint16Le(data, offset) {
+  return (data[offset] ?? 0) | (data[offset + 1] ?? 0) << 8;
+}
+function readUint32Be(data, offset) {
+  return ((data[offset] ?? 0) << 24 | (data[offset + 1] ?? 0) << 16 | (data[offset + 2] ?? 0) << 8 | (data[offset + 3] ?? 0)) >>> 0;
+}
+function pngSize(data) {
+  if (data.length < 24 || data[0] !== 137 || data[1] !== 80 || data[2] !== 78 || data[3] !== 71) {
+    return void 0;
+  }
+  return { width: readUint32Be(data, 16), height: readUint32Be(data, 20) };
+}
+function gifSize(data) {
+  if (data.length < 10 || data[0] !== 71 || data[1] !== 73 || data[2] !== 70) {
+    return void 0;
+  }
+  return { width: readUint16Le(data, 6), height: readUint16Le(data, 8) };
+}
+function jpegSize(data) {
+  if (data.length < 4 || data[0] !== 255 || data[1] !== 216) {
+    return void 0;
+  }
+  let offset = 2;
+  while (offset + 9 < data.length) {
+    if (data[offset] !== 255) {
+      offset += 1;
+      continue;
     }
+    const marker = data[offset + 1] ?? 0;
+    const length = readUint16Be(data, offset + 2);
+    if (length < 2 || offset + 2 + length > data.length) {
+      return void 0;
+    }
+    if (marker >= 192 && marker <= 195 || marker >= 197 && marker <= 199 || marker >= 201 && marker <= 203 || marker >= 205 && marker <= 207) {
+      return { width: readUint16Be(data, offset + 7), height: readUint16Be(data, offset + 5) };
+    }
+    offset += 2 + length;
   }
-  return diagnostics;
+  return void 0;
 }
-function normalizeImageExtension(image2) {
-  if (image2.extension === "jpeg" || image2.extension === "jpg") {
-    return "jpg";
-  }
-  if (image2.extension === "gif") {
-    return "gif";
-  }
-  return "png";
+function imageSize(data) {
+  return pngSize(data) ?? gifSize(data) ?? jpegSize(data);
 }
-function createMediaManager(options, diagnostics, startImageIndex = 1) {
-  const entries = [];
-  let nextImageIndex = startImageIndex;
+var PREVIEW_COLUMN_PIXELS = 64;
+var PREVIEW_ROW_PIXELS = 20;
+var MIN_IMAGE_PREVIEW_ROWS = 4;
+var MAX_IMAGE_PREVIEW_ROWS = 24;
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+function imagePreviewRows(asset) {
+  const size = imageSize(asset.data);
+  if (!size?.width || !size.height) {
+    return IMAGE_PREVIEW_ROWS;
+  }
+  const previewWidthPixels = IMAGE_PREVIEW_COLUMNS * PREVIEW_COLUMN_PIXELS;
+  const aspectRatio = size.width / size.height;
+  const previewHeightPixels = previewWidthPixels / aspectRatio;
+  return clamp(Math.ceil(previewHeightPixels / PREVIEW_ROW_PIXELS), MIN_IMAGE_PREVIEW_ROWS, MAX_IMAGE_PREVIEW_ROWS);
+}
+function imageAssetsByPath(workbook) {
+  const assets = /* @__PURE__ */ new Map();
+  for (const asset of workbook.imageAssets ?? []) {
+    assets.set(asset.path, asset);
+  }
+  return assets;
+}
+function blankPreviewRow() {
+  return { kind: "blank", cells: [{ value: "" }] };
+}
+function rowHasEmbeddableImage(row, assets) {
+  return (row.imageRefs ?? []).some((ref) => assets.has(ref.path));
+}
+function previewRowsForRow(row, assets) {
+  return Math.max(
+    IMAGE_PREVIEW_ROWS,
+    ...(row.imageRefs ?? []).map((ref) => {
+      const asset = assets.get(ref.path);
+      return asset ? imagePreviewRows(asset) : IMAGE_PREVIEW_ROWS;
+    })
+  );
+}
+function withReservedImagePreviewRows(workbook) {
+  const assets = imageAssetsByPath(workbook);
+  if (!assets.size) {
+    return workbook;
+  }
   return {
-    entries,
-    addImage(image2) {
-      const resolved = options.resolveImage?.(image2.url, options.sourcePath);
-      if (!resolved) {
-        diagnostics.push({
-          severity: "warning",
-          code: "skipped-image",
-          message: `Markdown image was not embedded: ${image2.url}`,
-          ...options.sourcePath ? { source: options.sourcePath } : {}
-        });
-        return void 0;
-      }
-      const extension2 = normalizeImageExtension(resolved);
-      const fileName = `image${nextImageIndex}.${extension2}`;
-      nextImageIndex += 1;
-      const packagePath = `ppt/media/${fileName}`;
-      entries.push({ path: packagePath, data: resolved.bytes });
-      return {
-        target: `../media/${fileName}`,
-        packagePath,
-        extension: extension2
-      };
-    }
+    ...workbook,
+    sheets: workbook.sheets.map((sheet) => ({
+      ...sheet,
+      rows: sheet.rows.flatMap((row) => rowHasEmbeddableImage(row, assets) ? [row, ...Array.from({ length: previewRowsForRow(row, assets) }, blankPreviewRow)] : [row])
+    }))
   };
 }
-var PRESENTATION_NS = "http://schemas.openxmlformats.org/presentationml/2006/main";
-var REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-var DRAWING_NS = "http://schemas.openxmlformats.org/drawingml/2006/main";
-function xmlEscape(value) {
-  return escapeXmlAttribute(value);
-}
-function createHyperlinkRel(relationships, href) {
-  const existing = relationships.find((rel) => rel.target === href && rel.type.endsWith("/hyperlink"));
-  if (existing) {
-    return existing.id;
+function mediaExtension(asset) {
+  const fromPath = asset.path.match(/\.([a-z0-9]+)(?:[?#].*)?$/i)?.[1]?.toLowerCase();
+  if (fromPath === "jpg" || fromPath === "jpeg" || fromPath === "png" || fromPath === "gif") {
+    return fromPath;
   }
-  const id = `rId${relationships.length + 1}`;
-  relationships.push({
-    id,
-    type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
-    target: href,
-    targetMode: "External"
-  });
-  return id;
+  switch (asset.contentType) {
+    case "image/jpeg":
+      return "jpg";
+    case "image/gif":
+      return "gif";
+    default:
+      return "png";
+  }
 }
-function createImageRel(relationships, target) {
-  const id = `rId${relationships.length + 1}`;
-  relationships.push({
-    id,
-    type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
-    target
-  });
-  return id;
+function mediaContentType(extension2) {
+  switch (extension2) {
+    case "jpg":
+    case "jpeg":
+      return "image/jpeg";
+    case "gif":
+      return "image/gif";
+    default:
+      return "image/png";
+  }
 }
-function relsXml(relationships) {
-  return buildOpcRelationshipsXml(relationships);
+function imageAssetsByPath2(workbook) {
+  const assets = /* @__PURE__ */ new Map();
+  for (const asset of workbook.imageAssets ?? []) {
+    assets.set(asset.path, asset);
+  }
+  return assets;
 }
-function slideMasterXml() {
+function collectSheetDrawings(workbook) {
+  const assets = imageAssetsByPath2(workbook);
+  const drawings = [];
+  let drawingIndex = 1;
+  let mediaIndex = 1;
+  for (const [sheetOffset, sheet] of workbook.sheets.entries()) {
+    const images = [];
+    for (const [rowIndex, row] of sheet.rows.entries()) {
+      for (const ref of row.imageRefs ?? []) {
+        const asset = assets.get(ref.path);
+        if (!asset) {
+          continue;
+        }
+        const extension2 = mediaExtension(asset);
+        images.push({
+          alt: ref.alt,
+          path: ref.path,
+          rowIndex,
+          asset,
+          mediaPath: `image${mediaIndex}.${extension2}`,
+          relationshipId: `rId${images.length + 1}`,
+          previewRows: imagePreviewRows(asset)
+        });
+        mediaIndex += 1;
+      }
+    }
+    if (images.length) {
+      drawings.push({
+        sheetIndex: sheetOffset + 1,
+        drawingIndex,
+        relationshipId: "rId1",
+        images
+      });
+      drawingIndex += 1;
+    }
+  }
+  return drawings;
+}
+function styleIndex(role) {
+  switch (role) {
+    case "heading1":
+    case "title":
+      return 1;
+    case "heading2":
+    case "heading":
+      return 2;
+    case "heading3":
+      return 3;
+    case "heading4":
+      return 4;
+    case "heading5":
+      return 5;
+    case "heading6":
+      return 6;
+    case "tableHeader":
+      return 7;
+    case "code":
+      return 8;
+    case "separator":
+      return 9;
+    case "tableCell":
+      return 10;
+    default:
+      return 0;
+  }
+}
+function stylesXml() {
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sldMaster xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>
-  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
-  <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
-  <p:txStyles>
-    <p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="3200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mj-lt"/></a:defRPr></a:lvl1pPr></p:titleStyle>
-    <p:bodyStyle><a:lvl1pPr marL="342900" indent="-342900"><a:defRPr sz="1800"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr><a:lvl2pPr marL="742950" indent="-285750"><a:defRPr sz="1600"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl2pPr></p:bodyStyle>
-    <p:otherStyle><a:lvl1pPr><a:defRPr sz="1800"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></p:otherStyle>
-  </p:txStyles>
-</p:sldMaster>`;
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="9">
+<font><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="24"/><name val="Calibri"/></font>
+<font><b/><sz val="20"/><name val="Calibri"/></font>
+<font><b/><sz val="18"/><name val="Calibri"/></font>
+<font><b/><sz val="16"/><name val="Calibri"/></font>
+<font><b/><sz val="14"/><name val="Calibri"/></font>
+<font><b/><sz val="12"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><name val="Calibri"/></font>
+<font><sz val="11"/><name val="Consolas"/></font>
+</fonts>
+<fills count="4">
+<fill><patternFill patternType="none"/></fill>
+<fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE8F0FE"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill>
+</fills>
+<borders count="3">
+<border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left style="thin"><color rgb="FF9E9E9E"/></left><right style="thin"><color rgb="FF9E9E9E"/></right><top style="thin"><color rgb="FF9E9E9E"/></top><bottom style="thin"><color rgb="FF9E9E9E"/></bottom><diagonal/></border>
+<border><left/><right/><top style="thin"><color rgb="FF808080"/></top><bottom/><diagonal/></border>
+</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="11">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="7" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="8" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
 }
-function slideLayoutXml() {
+function readXlsxTemplateParts(templateXlsx) {
+  if (!templateXlsx) {
+    return void 0;
+  }
+  const result = readZipPackage(templateXlsx);
+  const errors = result.diagnostics.filter((diagnostic) => diagnostic.severity === "error");
+  if (errors.length > 0) {
+    throw new Error(`Template XLSX is not a readable ZIP package: ${errors.map((diagnostic) => diagnostic.message).join("; ")}`);
+  }
+  const workbookXml2 = getZipTextEntry(result.entries, "xl/workbook.xml");
+  const workbookRelsXml = getZipTextEntry(result.entries, "xl/_rels/workbook.xml.rels");
+  if (!workbookXml2 || !workbookRelsXml) {
+    throw new Error("Template XLSX does not contain required workbook parts.");
+  }
+  const relTargets = parseRelationships(workbookRelsXml);
+  const sheets = Array.from(workbookXml2.matchAll(/<sheet\b([^>]*)\/?>/g), (match, index2) => {
+    const attributes = parseAttributes(match[1] ?? "");
+    const relId = attributes.get("r:id") ?? "";
+    const path2 = normalizePackagePath("xl/workbook.xml", relTargets.get(relId) ?? `worksheets/sheet${index2 + 1}.xml`);
+    const xml2 = getZipTextEntry(result.entries, path2) ?? "";
+    return {
+      name: attributes.get("name") ?? `Sheet${index2 + 1}`,
+      path: path2,
+      xml: xml2
+    };
+  }).filter((sheet) => sheet.xml);
+  return {
+    entries: result.entries,
+    sheets,
+    stylesXml: getZipTextEntry(result.entries, "xl/styles.xml"),
+    themeEntries: result.entries.filter((entry) => entry.path === "xl/theme/theme1.xml").map((entry) => ({ path: "xl/theme/theme1.xml", data: entry.data }))
+  };
+}
+function templateGeneratedWorksheetXml(template, generatedXml, sheetIndex) {
+  const baseXml = selectTemplateSheet(template, sheetIndex)?.xml;
+  if (!baseXml) {
+    return generatedXml;
+  }
+  const generatedDimension = extractSelfClosing(generatedXml, "dimension");
+  const generatedSheetData = mergeGeneratedSheetDataStyles(extractBlock(generatedXml, "sheetData") ?? "<sheetData/>", baseXml);
+  const generatedMergeCells = extractBlock(generatedXml, "mergeCells") ?? "";
+  const generatedHyperlinks = extractBlock(generatedXml, "hyperlinks") ?? "";
+  const generatedDrawing = extractSelfClosing(generatedXml, "drawing") ?? "";
+  const sheetViews = normalizeSheetViews(extractBlock(baseXml, "sheetViews") ?? extractBlock(generatedXml, "sheetViews") ?? "");
+  const sheetFormat = extractSelfClosing(baseXml, "sheetFormatPr") ?? extractSelfClosing(generatedXml, "sheetFormatPr") ?? "";
+  const cols = extractBlock(baseXml, "cols") ?? extractBlock(generatedXml, "cols") ?? "";
+  const pageMargins = extractSelfClosing(baseXml, "pageMargins") ?? "";
+  const worksheetStartTag = mergedWorksheetStartTag(baseXml, generatedXml);
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sldLayout xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}" type="obj" preserve="1">
-  <p:cSld name="Title and Content">
-    <p:spTree>
-      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Title Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="7772400" cy="914400"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="Content Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="1600200"/><a:ext cx="7772400" cy="4572000"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody>
-      </p:sp>
-    </p:spTree>
-  </p:cSld>
-  <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
-</p:sldLayout>`;
+${worksheetStartTag}
+${generatedDimension ?? ""}
+${sheetViews}
+${sheetFormat}
+${cols}
+${generatedSheetData}
+${generatedMergeCells}
+${generatedHyperlinks}
+${pageMargins}
+${generatedDrawing}
+</worksheet>`;
 }
-function notesMasterXml() {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:notesMaster xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  <p:cSld>
-    <p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>
-    <p:spTree>
-      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Slide image placeholder"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg" idx="1"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="1143000"/><a:ext cx="5486400" cy="3086100"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="12700"><a:solidFill><a:prstClr val="black"/></a:solidFill></a:ln></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="Notes placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="2"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="4400550"/><a:ext cx="5486400" cy="3600450"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody>
-      </p:sp>
-    </p:spTree>
-  </p:cSld>
-  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
-  <p:notesStyle><a:lvl1pPr algn="l"><a:defRPr sz="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></p:notesStyle>
-</p:notesMaster>`;
+function shouldCopyTemplateEntry(path2) {
+  return path2 === "xl/theme/theme1.xml";
 }
-function notesSlideRelsXml(slideIndex) {
-  return relsXml([
-    { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster", target: "../notesMasters/notesMaster1.xml" },
-    { id: "rId2", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide", target: `../slides/slide${slideIndex}.xml` }
-  ]);
+function hasTemplateTheme(template) {
+  return Boolean(template?.themeEntries.length);
 }
-function themeXml() {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<a:theme xmlns:a="${DRAWING_NS}" name="miku-md2pptx">
-  <a:themeElements>
-    <a:clrScheme name="Office"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1F2937"/></a:dk2><a:lt2><a:srgbClr val="F8FAFC"/></a:lt2><a:accent1><a:srgbClr val="2563EB"/></a:accent1><a:accent2><a:srgbClr val="059669"/></a:accent2><a:accent3><a:srgbClr val="DC2626"/></a:accent3><a:accent4><a:srgbClr val="7C3AED"/></a:accent4><a:accent5><a:srgbClr val="EA580C"/></a:accent5><a:accent6><a:srgbClr val="0891B2"/></a:accent6><a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink></a:clrScheme>
-    <a:fontScheme name="Office"><a:majorFont><a:latin typeface="Aptos Display"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Aptos"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme>
-    <a:fmtScheme name="Office">
-      <a:fillStyleLst>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:lumMod val="110000"/><a:satMod val="105000"/><a:tint val="67000"/></a:schemeClr></a:gs><a:gs pos="50000"><a:schemeClr val="phClr"><a:lumMod val="105000"/><a:satMod val="103000"/><a:tint val="73000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:lumMod val="105000"/><a:satMod val="109000"/><a:tint val="81000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="5400000" scaled="0"/></a:gradFill>
-        <a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:satMod val="103000"/><a:lumMod val="102000"/><a:tint val="94000"/></a:schemeClr></a:gs><a:gs pos="50000"><a:schemeClr val="phClr"><a:satMod val="110000"/><a:lumMod val="100000"/><a:shade val="100000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:lumMod val="99000"/><a:satMod val="120000"/><a:shade val="78000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="5400000" scaled="0"/></a:gradFill>
-      </a:fillStyleLst>
-      <a:lnStyleLst>
-        <a:ln w="6350" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/><a:miter lim="800000"/></a:ln>
-        <a:ln w="12700" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/><a:miter lim="800000"/></a:ln>
-        <a:ln w="19050" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/><a:miter lim="800000"/></a:ln>
-      </a:lnStyleLst>
-      <a:effectStyleLst>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-      </a:effectStyleLst>
-      <a:bgFillStyleLst>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:solidFill><a:schemeClr val="phClr"><a:tint val="95000"/><a:satMod val="170000"/></a:schemeClr></a:solidFill>
-        <a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="93000"/><a:satMod val="150000"/><a:shade val="98000"/><a:lumMod val="102000"/></a:schemeClr></a:gs><a:gs pos="50000"><a:schemeClr val="phClr"><a:tint val="98000"/><a:satMod val="130000"/><a:shade val="90000"/><a:lumMod val="103000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="63000"/><a:satMod val="120000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="5400000" scaled="0"/></a:gradFill>
-      </a:bgFillStyleLst>
-    </a:fmtScheme>
-  </a:themeElements>
-</a:theme>`;
+function selectTemplateSheet(template, sheetIndex) {
+  if (!template || template.sheets.length === 0) {
+    return void 0;
+  }
+  return template.sheets[Math.min(sheetIndex - 1, template.sheets.length - 1)];
 }
-function presPropsXml() {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentationPr xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}"/>`;
+function parseRelationships(xml2) {
+  const relationships = /* @__PURE__ */ new Map();
+  for (const match of xml2.matchAll(/<Relationship\b([^>]*)\/?>/g)) {
+    const attributes = parseAttributes(match[1] ?? "");
+    const id = attributes.get("Id");
+    const target = attributes.get("Target");
+    if (id && target) {
+      relationships.set(id, target);
+    }
+  }
+  return relationships;
 }
-function viewPropsXml() {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:viewPr xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}"><p:normalViewPr><p:restoredLeft sz="15611"/><p:restoredTop sz="94643"/></p:normalViewPr><p:slideViewPr><p:cSldViewPr snapToGrid="0"><p:cViewPr varScale="1"><p:scale><a:sx n="100" d="100"/><a:sy n="100" d="100"/></p:scale><p:origin x="0" y="0"/></p:cViewPr><p:guideLst/></p:cSldViewPr></p:slideViewPr><p:notesTextViewPr><p:cViewPr><p:scale><a:sx n="1" d="1"/><a:sy n="1" d="1"/></p:scale><p:origin x="0" y="0"/></p:cViewPr></p:notesTextViewPr><p:gridSpacing cx="72008" cy="72008"/></p:viewPr>`;
+function parseAttributes(xml2) {
+  return new Map(Array.from(xml2.matchAll(/\b([A-Za-z_:][\w:.-]*)="([^"]*)"/g), (match) => [match[1], decodeXml(match[2])]));
 }
-function tableStylesXml() {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<a:tblStyleLst xmlns:a="${DRAWING_NS}" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>`;
+function decodeXml(value) {
+  return value.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 }
-var decoder = new TextDecoder();
-function readTextEntry(entries, path22) {
-  const data = entries.get(path22);
-  return data ? decoder.decode(data) : void 0;
-}
-function getAttribute(tag, localName) {
-  const pattern = new RegExp(`(?:^|\\s)(?:[^\\s:=]+:)?${localName}="([^"]*)"`);
-  return tag.match(pattern)?.[1];
-}
-function normalizePackagePath(baseDir, target) {
-  const parts = `${baseDir}/${target}`.split("/");
-  const normalized = [];
-  for (const part of parts) {
+function normalizePackagePath(sourcePath, targetPath) {
+  const sourceDir = sourcePath.split("/").slice(0, -1);
+  const parts = targetPath.startsWith("/") ? [] : [...sourceDir];
+  for (const part of targetPath.split("/")) {
     if (!part || part === ".") {
       continue;
     }
     if (part === "..") {
-      normalized.pop();
-      continue;
+      parts.pop();
     } else {
-      normalized.push(part);
+      parts.push(part);
     }
   }
-  return normalized.join("/");
+  return parts.join("/");
 }
-function collectRelationshipTargets(xml) {
-  return Array.from(xml.matchAll(/<[^<\s:]*:?Relationship\b[^>]*>/g), (match) => {
-    const tag = match[0];
-    return {
-      id: getAttribute(tag, "Id") || "",
-      type: getAttribute(tag, "Type") || "",
-      target: getAttribute(tag, "Target") || "",
-      ...getAttribute(tag, "TargetMode") === "External" ? { targetMode: "External" } : {}
-    };
-  }).filter((rel) => rel.id && rel.type && rel.target);
+function extractBlock(xml2, localName) {
+  return xml2.match(new RegExp(`<${localName}\\b[\\s\\S]*?<\\/${localName}>`))?.[0];
 }
-function collectTagBlocks(xml, localName) {
-  const pattern = new RegExp(`<[^<\\s:]*:?${localName}\\b[\\s\\S]*?<\\/[^<\\s:]*:?${localName}>`, "g");
-  return Array.from(xml.matchAll(pattern), (match) => match[0]);
+function extractSelfClosing(xml2, localName) {
+  return xml2.match(new RegExp(`<${localName}\\b[^>]*/>`))?.[0];
 }
-function getPlaceholderTag(shapeXml) {
-  return shapeXml.match(/<[^<\s:]*:?ph\b[^>]*\/?>/)?.[0];
-}
-function findPlaceholderTag(xml, types) {
-  for (const shapeXml of collectTagBlocks(xml, "sp")) {
-    const placeholder = getPlaceholderTag(shapeXml);
-    if (!placeholder) {
-      continue;
-    }
-    const type = getAttribute(placeholder, "type") || "body";
-    if (types.includes(type)) {
-      return placeholder.endsWith("/>") ? placeholder : `${placeholder.slice(0, -1)}/>`;
-    }
+function mergedWorksheetStartTag(baseXml, generatedXml) {
+  const fallback = '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+  const baseTag = baseXml.match(/<worksheet\b[^>]*>/)?.[0];
+  const generatedTag = generatedXml.match(/<worksheet\b[^>]*>/)?.[0];
+  if (!baseTag) {
+    return generatedTag ?? fallback;
   }
-  return void 0;
+  if (!generatedTag) {
+    return baseTag;
+  }
+  const declaredNamespaces = new Set(Array.from(baseTag.matchAll(/\s(xmlns(?::[A-Za-z_][\w.-]*)?)="[^"]*"/g), (match) => match[1]));
+  const missingNamespaces = Array.from(generatedTag.matchAll(/\s(xmlns(?::[A-Za-z_][\w.-]*)?)="[^"]*"/g)).filter((match) => !declaredNamespaces.has(match[1])).map((match) => match[0]).join("");
+  return missingNamespaces ? baseTag.replace(/>$/, `${missingNamespaces}>`) : baseTag;
 }
-function getPlaceholderType(placeholderXml) {
-  return getAttribute(placeholderXml, "type") || "body";
-}
-function findPlaceholderShape(xml, placeholderXml) {
-  const targetIdx = getAttribute(placeholderXml, "idx");
-  const targetType = getPlaceholderType(placeholderXml);
-  for (const shapeXml of collectTagBlocks(xml, "sp")) {
-    const candidate = getPlaceholderTag(shapeXml);
-    if (!candidate) {
-      continue;
-    }
-    const candidateIdx = getAttribute(candidate, "idx");
-    const candidateType = getPlaceholderType(candidate);
-    if (targetIdx && candidateIdx === targetIdx) {
-      return shapeXml;
-    }
-    if (!targetIdx && candidateType === targetType) {
-      return shapeXml;
-    }
-    if (targetType === "body" && candidateType === "obj") {
-      return shapeXml;
+function mergeGeneratedSheetDataStyles(generatedSheetData, templateWorksheetXml) {
+  const templateStyles = /* @__PURE__ */ new Map();
+  const templateSheetData = extractBlock(templateWorksheetXml, "sheetData") ?? "";
+  for (const match of templateSheetData.matchAll(/<c\b([^>]*)>/g)) {
+    const attributes = parseAttributes(match[1] ?? "");
+    const ref = attributes.get("r");
+    const style = attributes.get("s");
+    if (ref && style) {
+      templateStyles.set(ref, style);
     }
   }
-  return void 0;
-}
-function extractShapeRect(shapeXml) {
-  const xfrm = shapeXml.match(/<[^<\s:]*:?xfrm\b[\s\S]*?<\/[^<\s:]*:?xfrm>/)?.[0];
-  if (!xfrm) {
-    return void 0;
-  }
-  const offTag = xfrm.match(/<[^<\s:]*:?off\b[^>]*>/)?.[0];
-  const extTag = xfrm.match(/<[^<\s:]*:?ext\b[^>]*>/)?.[0];
-  const x = offTag ? Number(getAttribute(offTag, "x")) : NaN;
-  const y = offTag ? Number(getAttribute(offTag, "y")) : NaN;
-  const cx = extTag ? Number(getAttribute(extTag, "cx")) : NaN;
-  const cy = extTag ? Number(getAttribute(extTag, "cy")) : NaN;
-  return Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(cx) && Number.isFinite(cy) ? { x, y, cx, cy } : void 0;
-}
-function findPlaceholderRect(entries, layoutPath, layoutXml, placeholderXml) {
-  const layoutShape = findPlaceholderShape(layoutXml, placeholderXml);
-  const layoutRect = layoutShape ? extractShapeRect(layoutShape) : void 0;
-  if (layoutRect) {
-    return layoutRect;
-  }
-  const relsPath = layoutPath.replace("ppt/slideLayouts/", "ppt/slideLayouts/_rels/") + ".rels";
-  const relsXml2 = readTextEntry(entries, relsPath);
-  const masterRel = relsXml2 ? collectRelationshipTargets(relsXml2).find((rel) => rel.type.endsWith("/slideMaster")) : void 0;
-  if (!masterRel) {
-    return void 0;
-  }
-  const masterPath = normalizePackagePath("ppt/slideLayouts", masterRel.target);
-  const masterXml = readTextEntry(entries, masterPath);
-  if (!masterXml) {
-    return void 0;
-  }
-  const masterShape = findPlaceholderShape(masterXml, placeholderXml);
-  return masterShape ? extractShapeRect(masterShape) : void 0;
-}
-function getLayoutName(xml, layoutPath) {
-  const tag = xml.match(/<[^<\s:]*:?sldLayout\b[^>]*>/)?.[0];
-  return tag ? getAttribute(tag, "name") || layoutPath.split("/").pop() || layoutPath : layoutPath;
-}
-function findTemplateLayout(entries) {
-  const layouts = Array.from(entries.keys()).filter((path22) => /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(path22));
-  let titleOnly;
-  for (const path22 of layouts) {
-    const xml = readTextEntry(entries, path22);
-    if (!xml) {
-      continue;
+  return generatedSheetData.replace(/<c\b([^>]*)>/g, (full, attributesXml) => {
+    const attributes = parseAttributes(attributesXml);
+    const ref = attributes.get("r");
+    const style = ref ? templateStyles.get(ref) ?? "0" : "0";
+    if (/\bs="/.test(full)) {
+      return full.replace(/\bs="[^"]*"/, `s="${style}"`);
     }
-    const titlePlaceholderXml = findPlaceholderTag(xml, ["title", "ctrTitle"]);
-    const bodyPlaceholderXml = findPlaceholderTag(xml, ["body", "obj"]);
-    const layout = {
-      path: path22,
-      name: getLayoutName(xml, path22),
-      titlePlaceholderXml: titlePlaceholderXml || '<p:ph type="title"/>',
-      bodyPlaceholderXml: bodyPlaceholderXml || '<p:ph type="body"/>',
-      reason: bodyPlaceholderXml ? "found title and body placeholders" : "found title placeholder only"
-    };
-    if (titlePlaceholderXml && bodyPlaceholderXml) {
-      return layout;
+    return full.replace("<c", `<c s="${style}"`);
+  });
+}
+function normalizeSheetViews(sheetViewsXml) {
+  return sheetViewsXml.replace(/\s*xr[0-9]*:uid="[^"]*"/g, "").replace(/\s*activeCell="[^"]*"/g, "").replace(/\s*sqref="[^"]*"/g, "");
+}
+function worksheetHyperlinks(sheet, drawing) {
+  let externalIndex = drawing ? 2 : 1;
+  return sheet.rows.flatMap((row, rowIndex) => row.cells.flatMap((cell, cellIndex) => {
+    if (!cell.hyperlink) {
+      return [];
     }
-    if (titlePlaceholderXml && !titleOnly) {
-      titleOnly = layout;
+    const ref = `${columnName(cellIndex)}${rowIndex + 1}`;
+    if (cell.hyperlink.kind === "internal") {
+      return [{ ref, link: cell.hyperlink }];
     }
-  }
-  return titleOnly;
-}
-function nextTemplateImageIndex(entries) {
-  let maxIndex = 0;
-  for (const path22 of entries.keys()) {
-    const match = path22.match(/^ppt\/media\/image(\d+)\.(?:png|jpe?g|gif)$/i);
-    if (match) {
-      maxIndex = Math.max(maxIndex, Number(match[1]));
-    }
-  }
-  return maxIndex + 1;
-}
-function createTemplateContext(templatePptx) {
-  const entries = readZipEntries(templatePptx);
-  const presentationXml2 = readTextEntry(entries, "ppt/presentation.xml");
-  const presentationRelsXml = readTextEntry(entries, "ppt/_rels/presentation.xml.rels");
-  if (!presentationXml2 || !presentationRelsXml) {
-    throw new Error("Template PPTX does not contain required presentation parts.");
-  }
-  const selected = findTemplateLayout(entries);
-  if (!selected) {
-    return void 0;
-  }
-  return {
-    entries,
-    layoutPath: selected.path,
-    layoutName: selected.name,
-    layoutTarget: `../slideLayouts/${selected.path.split("/").pop()}`,
-    titlePlaceholderXml: selected.titlePlaceholderXml,
-    bodyPlaceholderXml: selected.bodyPlaceholderXml,
-    bodyPlaceholderRect: findPlaceholderRect(entries, selected.path, readTextEntry(entries, selected.path) || "", selected.bodyPlaceholderXml),
-    reason: selected.reason,
-    presentationXml: presentationXml2,
-    presentationRelsXml,
-    nextImageIndex: nextTemplateImageIndex(entries)
-  };
-}
-function parseListRuns(runs) {
-  const text5 = runs.map((run) => run.text).join("");
-  const match = text5.match(/^(\s*)-\s+(.*)$/);
-  if (!match) {
-    return { runs, bullet: false, level: 0 };
-  }
-  const prefixLength = match[1].length + 2;
-  let remainingPrefix = prefixLength;
-  const trimmedRuns = [];
-  for (const run of runs) {
-    if (remainingPrefix >= run.text.length) {
-      remainingPrefix -= run.text.length;
-      continue;
-    }
-    const textPart = remainingPrefix > 0 ? run.text.slice(remainingPrefix) : run.text;
-    remainingPrefix = 0;
-    trimmedRuns.push(run.href ? { text: textPart, href: run.href } : { text: textPart });
-  }
-  return {
-    runs: trimmedRuns,
-    bullet: true,
-    level: Math.min(8, Math.floor(match[1].length / 2))
-  };
-}
-function textRunXml(run, index2, relationships, explicitFontSize) {
-  const relId = run.href ? createHyperlinkRel(relationships, run.href) : void 0;
-  const hyperlink = relId ? `<a:hlinkClick r:id="${relId}"/>` : "";
-  const fontSize = explicitFontSize ? ` sz="${index2 === 0 ? 2400 : 1800}"` : "";
-  return `<a:r><a:rPr lang="en-US"${fontSize}>${hyperlink}</a:rPr><a:t>${xmlEscape(run.text)}</a:t></a:r>`;
-}
-function textParagraphFromRuns(runs, index2, relationships, explicitFontSize = true) {
-  const parsed = parseListRuns(runs);
-  const pPr = parsed.bullet ? `<a:pPr${parsed.level > 0 ? ` lvl="${parsed.level}"` : ""}><a:buChar char="\u2022"/></a:pPr>` : "";
-  const body = parsed.runs.length > 0 ? parsed.runs.map((run) => textRunXml(run, index2, relationships, explicitFontSize)).join("") : textRunXml({ text: " " }, index2, relationships, explicitFontSize);
-  return `<a:p>${pPr}${body}<a:endParaRPr lang="en-US"/></a:p>`;
-}
-function textParagraph(text5, index2, relationships, explicitFontSize = true) {
-  return textParagraphFromRuns([{ text: text5 }], index2, relationships, explicitFontSize);
-}
-function tableXml(rows, id, relationships, explicitFontSize, bodyRect, precedingTextBlockCount = 0) {
-  const columnCount = Math.max(1, ...rows.map((row) => row.length));
-  const normalizedRows = rows.length > 0 ? rows : [[{ text: "", runs: [] }]];
-  const gridColumns = Array.from({ length: columnCount }, () => '<a:gridCol w="1828800"/>').join("");
-  const tableHeight = Math.max(74e4, normalizedRows.length * 370840);
-  const tableWidth = bodyRect ? Math.min(bodyRect.cx, Math.max(36e5, Math.floor(bodyRect.cx * 0.55))) : 7772400;
-  const tableX = bodyRect?.x ?? 685800;
-  const textOffset = precedingTextBlockCount > 0 ? Math.min(bodyRect ? Math.max(0, bodyRect.cy - tableHeight) : 2e6, 3e5 + precedingTextBlockCount * 52e4) : 0;
-  const tableY = (bodyRect?.y ?? 2743200) + textOffset;
-  const tableRowsXml = normalizedRows.map((row) => {
-    const cells = Array.from({ length: columnCount }, (_, index2) => row[index2] ?? { text: "", runs: [] });
-    return `<a:tr h="370840">${cells.map((cell) => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${textParagraphFromRuns(cell.runs.length > 0 ? cell.runs : [{ text: cell.text }], 1, relationships, explicitFontSize)}</a:txBody><a:tcPr/></a:tc>`).join("")}</a:tr>`;
-  }).join("");
-  return `<p:graphicFrame>
-        <p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table ${id}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr>
-        <p:xfrm><a:off x="${tableX}" y="${tableY}"/><a:ext cx="${tableWidth}" cy="${tableHeight}"/></p:xfrm>
-        <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"/><a:tblGrid>${gridColumns}</a:tblGrid>${tableRowsXml}</a:tbl></a:graphicData></a:graphic>
-      </p:graphicFrame>`;
-}
-function pictureXml(image2, id, relId) {
-  const name = image2.altText || image2.url || `Image ${id}`;
-  const descr = image2.altText || image2.url || "";
-  return `<p:pic>
-        <p:nvPicPr><p:cNvPr id="${id}" name="${xmlEscape(name)}" descr="${xmlEscape(descr)}"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
-        <p:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
-        <p:spPr><a:xfrm><a:off x="685800" y="3886200"/><a:ext cx="2743200" cy="1828800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
-      </p:pic>`;
-}
-function notesXml(slide) {
-  const relationships = [];
-  const noteParagraphs = slide.notes.map((runs, index2) => textParagraphFromRuns(runs, index2 + 1, relationships)).join("");
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:notes xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  <p:cSld>
-    <p:spTree>
-      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Slide image placeholder"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg"/></p:nvPr></p:nvSpPr>
-        <p:spPr/>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="Notes placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>
-        <p:spPr/>
-        <p:txBody><a:bodyPr/><a:lstStyle/>${noteParagraphs}</p:txBody>
-      </p:sp>
-    </p:spTree>
-  </p:cSld>
-  <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
-</p:notes>`;
-}
-function slideXml(slide, index2, media, layoutTarget = "../slideLayouts/slideLayout1.xml", explicitFontSize = true, placeholders) {
-  const relationships = [{
-    id: "rId1",
-    type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout",
-    target: layoutTarget
-  }];
-  const textBlocks = slide.blocks.filter((block) => block.kind === "text");
-  const tableBlocks = slide.blocks.filter((block) => block.kind === "table");
-  const imageBlocks = slide.blocks.filter((block) => block.kind === "image");
-  const bodyBlocks = textBlocks.length > 0 ? textBlocks : [{ kind: "text", text: " ", runs: [{ text: " " }] }];
-  const titlePlaceholder = placeholders?.title ?? '<p:ph type="title"/>';
-  const bodyPlaceholder = placeholders?.body ?? '<p:ph type="body"/>';
-  const titleShapePr = placeholders ? "<p:spPr/>" : '<p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="7772400" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>';
-  const bodyShapePr = placeholders ? "<p:spPr/>" : '<p:spPr><a:xfrm><a:off x="685800" y="1600200"/><a:ext cx="7772400" cy="4572000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>';
-  if (slide.notes.length > 0) {
-    relationships.push({
-      id: `rId${relationships.length + 1}`,
-      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide",
-      target: `../notesSlides/notesSlide${index2}.xml`
-    });
-  }
-  const imageXml = imageBlocks.map((image2, imageIndex) => {
-    const added = media.addImage(image2);
-    if (!added) {
-      return "";
-    }
-    const relId = createImageRel(relationships, added.target);
-    return pictureXml(image2, 40 + imageIndex, relId);
-  }).join("\n");
-  const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sld xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  <p:cSld>
-    <p:spTree>
-      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Title ${index2}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr>${titlePlaceholder}</p:nvPr></p:nvSpPr>
-        ${titleShapePr}
-        <p:txBody><a:bodyPr/><a:lstStyle/>${textParagraph(slide.title, 0, relationships, explicitFontSize)}</p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="Body ${index2}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr>${bodyPlaceholder}</p:nvPr></p:nvSpPr>
-        ${bodyShapePr}
-        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${bodyBlocks.map((block, lineIndex) => textParagraphFromRuns(block.runs, lineIndex + 1, relationships, explicitFontSize)).join("")}</p:txBody>
-      </p:sp>
-      ${tableBlocks.map((block, tableIndex) => tableXml(block.rows, 4 + tableIndex, relationships, explicitFontSize, placeholders?.bodyRect, textBlocks.length + tableIndex)).join("\n")}
-      ${imageXml}
-    </p:spTree>
-  </p:cSld>
-  <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
-</p:sld>`;
-  return { xml, relationships };
-}
-function presentationXml(slides) {
-  const hasNotes = slides.some((slide) => slide.notes.length > 0);
-  const notesMasterRelId = `rId${slides.length + 2}`;
-  const defaultTextStyle = `<p:defaultTextStyle><a:defPPr><a:defRPr lang="en-US"/></a:defPPr><a:lvl1pPr marL="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1"><a:defRPr sz="1800" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/><a:cs typeface="+mn-cs"/></a:defRPr></a:lvl1pPr></p:defaultTextStyle>`;
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentation xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>
-  ${hasNotes ? `<p:notesMasterIdLst><p:notesMasterId r:id="${notesMasterRelId}"/></p:notesMasterIdLst>` : ""}
-  <p:sldIdLst>
-${slides.map((_, index2) => `    <p:sldId id="${256 + index2}" r:id="rId${index2 + 2}"/>`).join("\n")}
-  </p:sldIdLst>
-  <p:sldSz cx="9144000" cy="6858000" type="screen4x3"/>
-  <p:notesSz cx="6858000" cy="9144000"/>
-  ${defaultTextStyle}
-</p:presentation>`;
-}
-function contentTypes(slides) {
-  const slideOverrides = Array.from(
-    { length: slides.length },
-    (_, index2) => `  <Override PartName="/ppt/slides/slide${index2 + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
-  ).join("\n");
-  const notesOverrides = slides.map((slide, index2) => slide.notes.length > 0 ? `  <Override PartName="/ppt/notesSlides/notesSlide${index2 + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>` : "").filter(Boolean).join("\n");
-  const notesMasterOverride = slides.some((slide) => slide.notes.length > 0) ? '  <Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/>' : "";
-  const notesSupportOverrides = slides.some((slide) => slide.notes.length > 0) ? [
-    '  <Override PartName="/ppt/theme/theme2.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>',
-    '  <Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>',
-    '  <Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>',
-    '  <Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>'
-  ].join("\n") : "";
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Default Extension="png" ContentType="image/png"/>
-  <Default Extension="jpg" ContentType="image/jpeg"/>
-  <Default Extension="jpeg" ContentType="image/jpeg"/>
-  <Default Extension="gif" ContentType="image/gif"/>
-  <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
-  <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
-  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
-  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
-  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
-  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
-${slideOverrides}
-${notesOverrides}
-${notesMasterOverride}
-${notesSupportOverrides}
-</Types>`;
-}
-function extractXmlBlock(xml, localName) {
-  return xml.match(new RegExp(`<[^<\\s:]*:?${localName}\\b[\\s\\S]*?<\\/[^<\\s:]*:?${localName}>`))?.[0];
-}
-function extractXmlSelfClosing(xml, localName) {
-  return xml.match(new RegExp(`<[^<\\s:]*:?${localName}\\b[^>]*/>`))?.[0];
-}
-function templatePresentationXml(slides, template) {
-  const hasNotes = slides.some((slide) => slide.notes.length > 0);
-  const masterIds = extractXmlBlock(template.presentationXml, "sldMasterIdLst") || '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>';
-  const slideSize = extractXmlSelfClosing(template.presentationXml, "sldSz") || '<p:sldSz cx="9144000" cy="6858000" type="screen4x3"/>';
-  const notesSize = extractXmlSelfClosing(template.presentationXml, "notesSz") || '<p:notesSz cx="6858000" cy="9144000"/>';
-  const defaultTextStyle = extractXmlBlock(template.presentationXml, "defaultTextStyle") || "";
-  const notesMasterIdList = hasNotes ? extractXmlBlock(template.presentationXml, "notesMasterIdLst") || '<p:notesMasterIdLst><p:notesMasterId r:id="rIdGeneratedNotesMaster"/></p:notesMasterIdLst>' : "";
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentation xmlns:a="${DRAWING_NS}" xmlns:r="${REL_NS}" xmlns:p="${PRESENTATION_NS}">
-  ${masterIds}
-  ${notesMasterIdList}
-  <p:sldIdLst>
-${slides.map((_, index2) => `    <p:sldId id="${256 + index2}" r:id="rIdGeneratedSlide${index2 + 1}"/>`).join("\n")}
-  </p:sldIdLst>
-  ${slideSize}
-  ${notesSize}
-  ${defaultTextStyle}
-</p:presentation>`;
-}
-function templatePresentationRelsXml(slides, template) {
-  const baseRels = collectRelationshipTargets(template.presentationRelsXml).filter((rel) => !rel.type.endsWith("/slide") && !rel.type.endsWith("/notesSlide"));
-  const hasNotes = slides.some((slide) => slide.notes.length > 0);
-  if (hasNotes && !baseRels.some((rel) => rel.type.endsWith("/notesMaster"))) {
-    baseRels.push({
-      id: "rIdGeneratedNotesMaster",
-      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster",
-      target: "notesMasters/notesMaster1.xml"
-    });
-  }
-  const generatedRels = slides.map((_, index2) => ({
-    id: `rIdGeneratedSlide${index2 + 1}`,
-    type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide",
-    target: `slides/slide${index2 + 1}.xml`
+    const relationshipId = `rId${externalIndex}`;
+    externalIndex += 1;
+    return [{ ref, link: cell.hyperlink, relationshipId }];
   }));
-  return relsXml([...baseRels, ...generatedRels]);
 }
-function templateContentTypesXml(slides, template) {
-  const existing = readTextEntry(template.entries, "[Content_Types].xml");
-  if (!existing) {
-    return contentTypes(slides);
-  }
-  const withoutGenerated = existing.replace(/\s*<Override\b[^>]*PartName="\/ppt\/slides\/slide\d+\.xml"[^>]*\/>/g, "").replace(/\s*<Override\b[^>]*PartName="\/ppt\/notesSlides\/notesSlide\d+\.xml"[^>]*\/>/g, "").replace(/\s*<Override\b[^>]*PartName="\/docProps\/app\.xml"[^>]*\/>/g, "").replace(/\s*<Override\b[^>]*PartName="\/docProps\/core\.xml"[^>]*\/>/g, "");
-  const additions = [
-    '  <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>',
-    '  <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>',
-    ...Array.from(
-      { length: slides.length },
-      (_, index2) => `  <Override PartName="/ppt/slides/slide${index2 + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
-    ),
-    ...slides.map((slide, index2) => slide.notes.length > 0 ? `  <Override PartName="/ppt/notesSlides/notesSlide${index2 + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>` : "").filter(Boolean)
-  ];
-  if (slides.some((slide) => slide.notes.length > 0) && !/PartName="\/ppt\/notesMasters\/notesMaster1\.xml"/.test(withoutGenerated)) {
-    additions.push('  <Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/>');
-  }
-  const additionXml = additions.join("\n");
-  return withoutGenerated.replace(/<\/Types>\s*$/, `${additionXml}
-</Types>`);
+function worksheetHyperlinksXml(links) {
+  return links.length ? `<hyperlinks>${links.map((link2) => link2.link.kind === "internal" ? `<hyperlink ref="${link2.ref}" location="${xml(link2.link.target)}"/>` : `<hyperlink ref="${link2.ref}" r:id="${link2.relationshipId}"/>`).join("")}</hyperlinks>` : "";
 }
-function shouldCopyTemplateEntry(path22) {
-  if (path22 === "[Content_Types].xml" || path22 === "ppt/presentation.xml" || path22 === "ppt/_rels/presentation.xml.rels") {
-    return false;
-  }
-  if (path22 === "docProps/app.xml" || path22 === "docProps/core.xml") {
-    return false;
-  }
-  if (/^ppt\/slides(?:\/|$)/.test(path22) || /^ppt\/notesSlides(?:\/|$)/.test(path22)) {
-    return false;
-  }
-  return true;
+function worksheetHyperlinkRelsXml(links) {
+  return links.filter((link2) => link2.link.kind === "external").map((link2) => `<Relationship Id="${link2.relationshipId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xml(link2.link.target)}" TargetMode="External"/>`).join("");
 }
-function createTemplateBaseEntries(slides, template, title) {
-  const copied = Array.from(template.entries, ([path22, data]) => ({ path: path22, data })).filter((entry) => shouldCopyTemplateEntry(entry.path));
-  return [
-    { path: "[Content_Types].xml", data: templateContentTypesXml(slides, template) },
-    ...copied,
-    { path: "docProps/app.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>miku-md2pptx</Application><Slides>${slides.length}</Slides></Properties>` },
-    { path: "docProps/core.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEscape(title)}</dc:title><dc:creator>miku-md2pptx</dc:creator></cp:coreProperties>` },
-    { path: "ppt/presentation.xml", data: templatePresentationXml(slides, template) },
-    { path: "ppt/_rels/presentation.xml.rels", data: templatePresentationRelsXml(slides, template) }
-  ];
+var LEFT_MERGE_MARKER = "[\u2190M\u2190]";
+var UP_MERGE_MARKER = "[\u2191M\u2191]";
+function cellValue(sheet, rowIndex, cellIndex) {
+  return sheet.rows[rowIndex]?.cells[cellIndex]?.value ?? "";
 }
-function markdownToPptxResult(markdown, options = {}) {
-  const slides = markdownToSlides(markdown, options);
-  const diagnostics = collectDiagnostics(slides, options);
-  const title = options.title ?? slides[0]?.title ?? "Markdown deck";
-  const template = options.templatePptx ? createTemplateContext(options.templatePptx) : void 0;
-  if (options.templatePptx && template) {
-    diagnostics.push({
-      severity: "info",
-      code: "template-layout-selected",
-      message: `Template layout selected: ${template.layoutName} (${template.layoutPath}); ${template.reason}.`
-    });
-  } else if (options.templatePptx && !template) {
-    diagnostics.push({
-      severity: "warning",
-      code: "template-layout-fallback",
-      message: "No template slide layout with a title placeholder was found; used the default generated layout."
-    });
-  }
-  const media = createMediaManager(options, diagnostics, template?.nextImageIndex);
-  const hasNotes = slides.some((slide) => slide.notes.length > 0);
-  const entries = template ? createTemplateBaseEntries(slides, template, title) : [
-    { path: "[Content_Types].xml", data: contentTypes(slides) },
-    { path: "_rels/.rels", data: relsXml([
-      { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument", target: "ppt/presentation.xml" },
-      { id: "rId2", type: "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", target: "docProps/core.xml" },
-      { id: "rId3", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties", target: "docProps/app.xml" }
-    ]) },
-    { path: "docProps/app.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>miku-md2pptx</Application><Slides>${slides.length}</Slides></Properties>` },
-    { path: "docProps/core.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEscape(title)}</dc:title><dc:creator>miku-md2pptx</dc:creator></cp:coreProperties>` },
-    { path: "ppt/presentation.xml", data: presentationXml(slides) },
-    { path: "ppt/_rels/presentation.xml.rels", data: relsXml([
-      { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster", target: "slideMasters/slideMaster1.xml" },
-      ...slides.map((_, index2) => ({ id: `rId${index2 + 2}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide", target: `slides/slide${index2 + 1}.xml` })),
-      ...hasNotes ? [
-        { id: `rId${slides.length + 2}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster", target: "notesMasters/notesMaster1.xml" },
-        { id: `rId${slides.length + 3}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps", target: "presProps.xml" },
-        { id: `rId${slides.length + 4}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps", target: "viewProps.xml" },
-        { id: `rId${slides.length + 5}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme", target: "theme/theme1.xml" },
-        { id: `rId${slides.length + 6}`, type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles", target: "tableStyles.xml" }
-      ] : []
-    ]) },
-    { path: "ppt/slideMasters/slideMaster1.xml", data: slideMasterXml() },
-    { path: "ppt/slideMasters/_rels/slideMaster1.xml.rels", data: relsXml([
-      { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout", target: "../slideLayouts/slideLayout1.xml" },
-      { id: "rId2", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme", target: "../theme/theme1.xml" }
-    ]) },
-    { path: "ppt/slideLayouts/slideLayout1.xml", data: slideLayoutXml() },
-    { path: "ppt/slideLayouts/_rels/slideLayout1.xml.rels", data: relsXml([
-      { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster", target: "../slideMasters/slideMaster1.xml" }
-    ]) },
-    { path: "ppt/theme/theme1.xml", data: themeXml() }
-  ];
-  for (const [index2, slide] of slides.entries()) {
-    const slidePart = slideXml(
-      slide,
-      index2 + 1,
-      media,
-      template?.layoutTarget,
-      !template,
-      template ? { title: template.titlePlaceholderXml, body: template.bodyPlaceholderXml, bodyRect: template.bodyPlaceholderRect } : void 0
-    );
-    entries.push({ path: `ppt/slides/slide${index2 + 1}.xml`, data: slidePart.xml });
-    entries.push({ path: `ppt/slides/_rels/slide${index2 + 1}.xml.rels`, data: relsXml(slidePart.relationships) });
-    if (slide.notes.length > 0) {
-      entries.push({ path: `ppt/notesSlides/notesSlide${index2 + 1}.xml`, data: notesXml(slide) });
-      entries.push({ path: `ppt/notesSlides/_rels/notesSlide${index2 + 1}.xml.rels`, data: notesSlideRelsXml(index2 + 1) });
+function isMergeMarker(value) {
+  return value === LEFT_MERGE_MARKER || value === UP_MERGE_MARKER;
+}
+function cellKey(rowIndex, cellIndex) {
+  return `${rowIndex}:${cellIndex}`;
+}
+function mergeRangeRef(range) {
+  return `${columnName(range.startCol)}${range.startRow + 1}:${columnName(range.endCol)}${range.endRow + 1}`;
+}
+function mergeRanges(sheet) {
+  const ranges = [];
+  for (const [rowIndex, row] of sheet.rows.entries()) {
+    for (const [cellIndex, cell] of row.cells.entries()) {
+      if (isMergeMarker(cell.value)) {
+        continue;
+      }
+      let endCol = cellIndex;
+      while (cellValue(sheet, rowIndex, endCol + 1) === LEFT_MERGE_MARKER) {
+        endCol += 1;
+      }
+      let endRow = rowIndex;
+      while (endRow + 1 < sheet.rows.length) {
+        const nextRowContinues = Array.from({ length: endCol - cellIndex + 1 }, (_, offset) => cellValue(sheet, endRow + 1, cellIndex + offset) === UP_MERGE_MARKER).every(Boolean);
+        if (!nextRowContinues) {
+          break;
+        }
+        endRow += 1;
+      }
+      if (endCol > cellIndex || endRow > rowIndex) {
+        ranges.push({ startRow: rowIndex, startCol: cellIndex, endRow, endCol });
+      }
     }
   }
-  const addEntryIfMissing = (entry) => {
-    if (!entries.some((existing) => existing.path === entry.path)) {
-      entries.push(entry);
+  return ranges;
+}
+function coveredMergeCells(ranges) {
+  const covered = /* @__PURE__ */ new Set();
+  for (const range of ranges) {
+    for (let row = range.startRow; row <= range.endRow; row += 1) {
+      for (let col = range.startCol; col <= range.endCol; col += 1) {
+        if (row !== range.startRow || col !== range.startCol) {
+          covered.add(cellKey(row, col));
+        }
+      }
     }
-  };
-  if (hasNotes) {
-    addEntryIfMissing({ path: "ppt/notesMasters/notesMaster1.xml", data: notesMasterXml() });
-    addEntryIfMissing({ path: "ppt/notesMasters/_rels/notesMaster1.xml.rels", data: relsXml([
-      { id: "rId1", type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme", target: "../theme/theme2.xml" }
-    ]) });
-    addEntryIfMissing({ path: "ppt/theme/theme2.xml", data: themeXml() });
-    addEntryIfMissing({ path: "ppt/presProps.xml", data: presPropsXml() });
-    addEntryIfMissing({ path: "ppt/viewProps.xml", data: viewPropsXml() });
-    addEntryIfMissing({ path: "ppt/tableStyles.xml", data: tableStylesXml() });
   }
-  for (const entry of media.entries) {
-    addEntryIfMissing(entry);
+  return covered;
+}
+function cellInlineStringXml(cell, value) {
+  const runs = cell.richTextRuns;
+  if (!runs?.length || runs.map((run) => run.text).join("") !== value) {
+    return inlineTextXml(value);
   }
-  return {
-    pptx: createZip(entries),
-    diagnostics
-  };
+  return runs.map(richTextRunXml).join("");
+}
+function richTextRunXml(run) {
+  const properties = richTextRunPropertiesXml(run);
+  return `<r>${properties}${inlineTextXml(run.text)}</r>`;
+}
+function richTextRunPropertiesXml(run) {
+  const properties = [
+    run.bold ? "<b/>" : "",
+    run.italic ? "<i/>" : "",
+    run.strike ? "<strike/>" : "",
+    run.underline ? "<u/>" : ""
+  ].join("");
+  return properties ? `<rPr>${properties}</rPr>` : "";
+}
+function worksheetXml(sheet, drawing) {
+  const maxColumns = Math.max(...sheet.rows.map((row) => row.cells.length), 1);
+  const dimension = `A1:${columnName(maxColumns - 1)}${Math.max(sheet.rows.length, 1)}`;
+  const columns = (sheet.columnHints ?? []).map((width, index2) => `<col min="${index2 + 1}" max="${index2 + 1}" width="${Math.max(width, 10)}" customWidth="1"/>`).join("");
+  const merges = mergeRanges(sheet);
+  const coveredCells = coveredMergeCells(merges);
+  const links = worksheetHyperlinks(sheet, drawing);
+  const rows = sheet.rows.map((row, rowIndex) => {
+    const cells = row.cells.map((cell, cellIndex) => {
+      const ref = `${columnName(cellIndex)}${rowIndex + 1}`;
+      const style = styleIndex(cell.styleRole);
+      const value = coveredCells.has(cellKey(rowIndex, cellIndex)) || isMergeMarker(cell.value) ? "" : cell.value;
+      return `<c r="${ref}" t="inlineStr" s="${style}"><is>${cellInlineStringXml(cell, value)}</is></c>`;
+    }).join("");
+    return `<row r="${rowIndex + 1}">${cells}</row>`;
+  }).join("");
+  const mergeCells = merges.length ? `<mergeCells count="${merges.length}">${merges.map((range) => `<mergeCell ref="${mergeRangeRef(range)}"/>`).join("")}</mergeCells>` : "";
+  const hyperlinks = worksheetHyperlinksXml(links);
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<dimension ref="${dimension}"/>
+<sheetViews><sheetView workbookViewId="0"/></sheetViews>
+<sheetFormatPr defaultRowHeight="15"/>
+<cols>${columns}</cols>
+<sheetData>${rows}</sheetData>
+${mergeCells}
+${hyperlinks}
+${drawing ? `<drawing r:id="${drawing.relationshipId}"/>` : ""}
+</worksheet>`;
+}
+function hasWorksheetRelationships(sheet, drawing) {
+  return Boolean(drawing) || worksheetHyperlinks(sheet, drawing).some((link2) => link2.link.kind === "external");
+}
+function worksheetRelsXml(sheet, drawing) {
+  const drawingRelationship = drawing ? `<Relationship Id="${drawing.relationshipId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing${drawing.drawingIndex}.xml"/>` : "";
+  const hyperlinkRelationships = worksheetHyperlinkRelsXml(worksheetHyperlinks(sheet, drawing));
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${drawingRelationship}
+${hyperlinkRelationships}
+</Relationships>`;
+}
+function contentTypes(sheetCount, drawings, template) {
+  const imageExtensions = Array.from(new Set(drawings.flatMap((drawing) => drawing.images.map((image2) => mediaExtension(image2.asset)))));
+  return buildOpcContentTypesXml({
+    defaults: [
+      {
+        extension: "rels",
+        contentType: "application/vnd.openxmlformats-package.relationships+xml"
+      },
+      { extension: "xml", contentType: "application/xml" },
+      ...imageExtensions.map((extension2) => ({
+        extension: extension2,
+        contentType: mediaContentType(extension2)
+      }))
+    ],
+    overrides: [
+      {
+        partName: "xl/workbook.xml",
+        contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
+      },
+      {
+        partName: "xl/styles.xml",
+        contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"
+      },
+      ...hasTemplateTheme(template) ? [{
+        partName: "xl/theme/theme1.xml",
+        contentType: "application/vnd.openxmlformats-officedocument.theme+xml"
+      }] : [],
+      { partName: "docProps/core.xml", contentType: "application/vnd.openxmlformats-package.core-properties+xml" },
+      { partName: "docProps/app.xml", contentType: "application/vnd.openxmlformats-officedocument.extended-properties+xml" },
+      ...Array.from({ length: sheetCount }, (_unused, index2) => ({
+        partName: `xl/worksheets/sheet${index2 + 1}.xml`,
+        contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"
+      })),
+      ...drawings.map((drawing) => ({
+        partName: `xl/drawings/drawing${drawing.drawingIndex}.xml`,
+        contentType: "application/vnd.openxmlformats-officedocument.drawing+xml"
+      }))
+    ]
+  });
+}
+function rootRels() {
+  return buildOpcRelationshipsXml([
+    {
+      id: "rId1",
+      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
+      target: "xl/workbook.xml"
+    },
+    {
+      id: "rId2",
+      type: "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties",
+      target: "docProps/core.xml"
+    },
+    {
+      id: "rId3",
+      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties",
+      target: "docProps/app.xml"
+    }
+  ]);
+}
+function workbookXml(sheets) {
+  const sheetXml = sheets.map((sheet, index2) => `<sheet name="${xml(sheet.name)}" sheetId="${index2 + 1}" r:id="rId${index2 + 1}"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>${sheetXml}</sheets>
+</workbook>`;
+}
+function workbookRels(sheetCount, template) {
+  return buildOpcRelationshipsXml([
+    ...Array.from({ length: sheetCount }, (_unused, index2) => ({
+      id: `rId${index2 + 1}`,
+      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet",
+      target: `worksheets/sheet${index2 + 1}.xml`
+    })),
+    {
+      id: `rId${sheetCount + 1}`,
+      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles",
+      target: "styles.xml"
+    },
+    ...hasTemplateTheme(template) ? [{
+      id: `rId${sheetCount + 2}`,
+      type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme",
+      target: "theme/theme1.xml"
+    }] : []
+  ]);
+}
+function coreProps() {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dc:creator>miku-md2xlsx</dc:creator>
+<cp:lastModifiedBy>miku-md2xlsx</cp:lastModifiedBy>
+</cp:coreProperties>`;
+}
+function appProps(sheetCount) {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+<Application>miku-md2xlsx</Application>
+<DocSecurity>0</DocSecurity>
+<ScaleCrop>false</ScaleCrop>
+<HeadingPairs><vt:vector size="2" baseType="variant"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant><vt:variant><vt:i4>${sheetCount}</vt:i4></vt:variant></vt:vector></HeadingPairs>
+</Properties>`;
+}
+function writeXlsx(workbook) {
+  const renderWorkbook = withReservedImagePreviewRows(workbook);
+  const drawings = collectSheetDrawings(renderWorkbook);
+  const drawingsBySheet = new Map(drawings.map((drawing) => [drawing.sheetIndex, drawing]));
+  const template = readXlsxTemplateParts(workbook.templateXlsx);
+  const generatedWorksheetEntries = renderWorkbook.sheets.map((sheet, index2) => ({
+    path: `xl/worksheets/sheet${index2 + 1}.xml`,
+    data: templateGeneratedWorksheetXml(template, worksheetXml(sheet, drawingsBySheet.get(index2 + 1)), index2 + 1)
+  }));
+  const entries = [
+    ...template?.entries.filter((entry) => shouldCopyTemplateEntry(entry.path)).map((entry) => ({ path: entry.path, data: entry.data })) ?? [],
+    { path: "[Content_Types].xml", data: contentTypes(renderWorkbook.sheets.length, drawings, template) },
+    { path: "_rels/.rels", data: rootRels() },
+    { path: "xl/workbook.xml", data: workbookXml(renderWorkbook.sheets) },
+    { path: "xl/_rels/workbook.xml.rels", data: workbookRels(renderWorkbook.sheets.length, template) },
+    { path: "xl/styles.xml", data: template?.stylesXml ?? stylesXml() },
+    { path: "docProps/core.xml", data: coreProps() },
+    { path: "docProps/app.xml", data: appProps(renderWorkbook.sheets.length) },
+    ...generatedWorksheetEntries,
+    ...renderWorkbook.sheets.flatMap((sheet, index2) => {
+      const drawing = drawingsBySheet.get(index2 + 1);
+      return hasWorksheetRelationships(sheet, drawing) ? [{
+        path: `xl/worksheets/_rels/sheet${index2 + 1}.xml.rels`,
+        data: worksheetRelsXml(sheet, drawing)
+      }] : [];
+    }),
+    ...drawings.map((drawing) => ({
+      path: `xl/drawings/drawing${drawing.drawingIndex}.xml`,
+      data: drawingXml(drawing)
+    })),
+    ...drawings.map((drawing) => ({
+      path: `xl/drawings/_rels/drawing${drawing.drawingIndex}.xml.rels`,
+      data: drawingRelsXml(drawing)
+    })),
+    ...drawings.flatMap((drawing) => drawing.images.map((image2) => ({
+      path: `xl/media/${image2.mediaPath}`,
+      data: image2.asset.data
+    })))
+  ];
+  return writeZipPackage(
+    entries.map((entry) => ({ ...entry, compression: "deflate" }))
+  );
+}
+function markdownToXlsxModel(markdown, options = {}) {
+  return markdownToWorkbook(markdown, options);
+}
+function workbookModelToXlsx(workbook) {
+  return writeXlsx(workbook);
+}
+function md2xlsx(markdown, options = {}) {
+  return workbookModelToXlsx(markdownToXlsxModel(markdown, options));
 }
 
 // package.json
 var package_default = {
-  name: "miku-md2pptx",
-  version: "0.7.0",
+  name: "miku-md2xlsx",
+  version: "1.0.1",
   private: true,
   type: "module",
   scripts: {
     test: "npm run build --silent && vitest run",
     "test:unit": "npm run build --silent && vitest run",
+    "test:semantic-roundtrip": "npm run build --silent && node tests/semantic-roundtrip.mjs",
     "test:watch": "vitest",
-    cli: "npm run build --silent && node scripts/miku-md2pptx-cli.mjs",
-    "smoke:version": "npm run build --silent && node scripts/miku-md2pptx-cli.mjs --version",
+    cli: "npm run build --silent && node scripts/miku-md2xlsx-cli.mjs",
+    "smoke:version": "npm run build --silent && node scripts/miku-md2xlsx-cli.mjs --version",
     "smoke:bundle": "node scripts/smoke-cli-bundle.mjs",
     "smoke:runtime": "node scripts/smoke-runtime-bundle.mjs",
-    build: "node scripts/build-miku-md2pptx.mjs",
+    "fixtures:from-xlsx2md": "node scripts/regenerate-xlsx2md-fixtures.mjs",
+    build: "node scripts/build-miku-md2xlsx.mjs",
     "build:bundle": "node scripts/build-cli-bundle.mjs",
     "build:all": "npm run build && npm run build:bundle"
   },
@@ -12750,7 +13241,7 @@ var package_default = {
     "@types/node": "^22.10.2",
     esbuild: "^0.28.1",
     typescript: "^5.7.3",
-    vitest: "^3.0.0"
+    vitest: "^4.1.11"
   },
   overrides: {
     esbuild: "^0.28.1"
@@ -12758,200 +13249,267 @@ var package_default = {
 };
 
 // scripts/lib/cli-support.mjs
-var CliUsageError = class extends Error {
-};
-function usage() {
-  const releaseAsset = `miku-md2pptx-${package_default.version}.mjs`;
-  return `miku-md2pptx converts a Markdown file into a PowerPoint .pptx deck.
+var executableName = basename(process.argv[1] ?? "miku-md2xlsx.mjs");
+var usage = `miku-md2xlsx converts a Markdown file into an Excel .xlsx workbook.
+It is a local file converter: the input Markdown is read from disk and the
+generated workbook is written to the --out path.
 
 Usage:
-  node ${releaseAsset} <input.md> --out <output.pptx> [options]
-  node ${releaseAsset} --help
-  node ${releaseAsset} --version
+  node ${executableName} <input.md> --out <output.xlsx> [options]
+  node ${executableName} --version
+  node ${executableName} --help
+
+Default behavior:
+  The input file is read as UTF-8 Markdown. The output workbook is written to
+  --out. Parent directories for --out are created when missing.
+  With no arguments, the command prints this help and exits with code 0.
 
 Inputs:
-  <input.md>              UTF-8 Markdown source file.
-  --template <path>       Optional PowerPoint .pptx design source.
+  <input.md>                Input Markdown file path
 
 Outputs:
-  stdout                  Human-readable success status, help, or version.
-  stderr                  Usage errors, conversion diagnostics, and failures.
-  <output.pptx>           Primary generated PowerPoint file.
+  output file  --out <file> is the generated Excel .xlsx workbook.
+  stdout       Help and version text only. Successful conversion is silent.
+  stderr       CLI usage errors and conversion or file-system failures.
+  There is no --summary output mode or machine-readable terminal output.
 
 Generated artifacts:
-  A conversion writes only the .pptx path supplied with --out. Build outputs
-  such as dist/ and bundle/ are development artifacts, not conversion output.
+  The conversion generates only the .xlsx file specified by --out. It is safe
+  to regenerate from the Markdown input and CLI options.
 
 Overwrite behavior:
-  The output parent directory is created when needed. An existing output file
-  is replaced without prompting.
+  Existing --out files are overwritten.
 
-Machine-readable output contract:
-  The generated .pptx file is the primary artifact. stdout is human-readable
-  status text and is not a stable machine-readable data format.
+Diagnostics / warnings:
+  CLI usage errors and unexpected runtime errors are written to stderr. Missing,
+  remote, and absolute image paths remain visible as workbook text references.
 
 Exit codes:
-  0  Conversion succeeded, or --help/--version was shown.
-  1  Input, output, template, or conversion processing failed.
-  2  CLI usage error, such as missing arguments or an unknown option.
+  0  successful conversion, no-argument help, --help, or --version
+  1  conversion or file-system failure
+  2  invalid CLI usage
 
 Options:
-  --out <path>             Output .pptx path.
-  --template <path>        Use a PowerPoint template's design information and
-                           first title+body slide layout. Existing template
-                           slides are not copied.
-  --title <text>           Override the generated presentation title.
-  --help, -h               Show this help.
-  --version                Show the package version.
-
-Execution contract:
-  Input, output, template, and local image paths are processed locally. Relative
-  CLI paths are resolved from the current working directory.
-  On success, the command exits 0 and prints "Wrote <path>" to stdout.
-  Conversion diagnostics use "<severity>: <code>: <message>" on stderr. A
-  warning does not by itself make the command fail.
-
-Template behavior:
-  --template reads slide size, theme, slide masters, slide layouts, and related
-  design parts from the template PPTX.
-  Generated output contains only slides created from the Markdown input.
-  Existing slides in the template are not copied, prepended, appended, or
-  edited.
-  Generated slides reference the first title+body/content layout found in the
-  template. If no such layout is found, the converter tries a title-only layout,
-  then falls back to the built-in generated layout with a diagnostic.
-  If the template PPTX cannot be read, conversion fails instead of silently
-  falling back.
-  Template mode is structural, not pixel-perfect. Tables, images, and dense
-  content may need final positioning in PowerPoint.
-
-Markdown handling notes:
-  Heading level 1 and 2 blocks start new slides.
-  Paragraphs, lists, fenced code blocks, and simple tables become editable
-  PowerPoint content. Markdown links become external hyperlinks.
-  Relative PNG, JPEG, and GIF images under the input file's directory can be
-  embedded. Remote URLs, absolute paths, paths outside that directory, missing
-  files, and unsupported formats are skipped with a warning.
-  <!-- speaker-notes: text --> adds speaker notes to the current slide.
-  The first implementation prioritizes structure and local generation over
-  pixel-perfect PowerPoint layout.
+  --out <file>              Output .xlsx path
+  --template <file>         Use a template .xlsx as the sheet-format source.
+                            Generated sheets overwrite matching template
+                            sheets; extra sheets reuse the rightmost template
+                            sheet as their base.
+  --input-dialect <name>    markdown or miku-xlsx2md (default: markdown).
+                            miku-xlsx2md is an early access feature.
+  --sheet-mode <mode>       single or heading (default: single)
+  --sheet-heading-depth <n> Heading depth for sheet splits: 1 or 2 (default: 1)
+  --title <value>           Workbook title or first sheet name
+  --table-style <mode>      plain or bordered (default: bordered)
+  --no-header-row           Do not style first Markdown table row as a header
+  --help                    Show this help
+  --version                 Show version
 
 Examples:
-  node ${releaseAsset} input.md --out output.pptx
-  node ${releaseAsset} input.md --out output.pptx --template template.pptx
+  node ${executableName} ./sample.md --out ./sample.xlsx
+  node ${executableName} ./sample.md --out ./sample.xlsx --template ./template.xlsx
+  node ${executableName} ./book.md --out ./book.xlsx --input-dialect miku-xlsx2md
+  node ${executableName} ./sample.md --out ./sample.xlsx --sheet-mode heading
+  node ${executableName} ./book.md --out ./book.xlsx --sheet-mode heading --sheet-heading-depth 2
+
+Markdown handling notes:
+  - Headings, paragraphs, lists, tables, code blocks, horizontal rules, links,
+    common inline styles, and local PNG/JPEG/GIF image references are supported.
+  - Table cell values are written as strings. Numeric-looking and date-like
+    Markdown text is not inferred as Excel numbers or dates.
+  - Relative local image references are embedded best-effort when the asset file
+    exists next to the input Markdown. Missing, remote, and absolute image paths
+    remain visible as text references.
+  - miku-xlsx2md merge markers in table cells are treated as Excel merges:
+    [\u2190M\u2190] extends a merge to the left, and [\u2191M\u2191] extends a merge upward.
+  - A cell containing a single Markdown link is emitted as an Excel hyperlink
+    when the target can be represented by Excel.
+
+Template mode notes:
+  - --template reads an existing .xlsx workbook as a formatting source.
+  - Generated sheet 1 is written over template sheet 1, generated sheet 2 over
+    template sheet 2, and so on.
+  - If generated sheets exceed the template sheet count, additional generated
+    sheets reuse the rightmost template sheet as their base.
+  - Generated Markdown cell values replace template sheet data. Existing
+    template cell values, formulas, charts, drawings, tables, pivot data, and
+    shared strings are not preserved as workbook content.
+  - Template workbook styles, theme parts, and worksheet-level settings are
+    reused where this generator can preserve them. This is template-assisted
+    workbook generation, not pixel-perfect Excel layout editing.
+
+Sheet mode notes:
+  - single: create one worksheet from the whole Markdown document.
+  - heading: split worksheets at headings matching --sheet-heading-depth.
+  - Use --sheet-heading-depth 2 to split generic Markdown at ## headings without
+    interpreting miku-xlsx2md metadata.
+
+miku-xlsx2md dialect notes:
+  - Early access: this input dialect and its restoration behavior may change.
+  - Use it for Markdown generated by miku-xlsx2md when semantic round-trip
+    restoration is wanted.
+  - # Book: is consumed as a structural marker and is not written to a cell.
+  - ## Sheet: starts a worksheet and restores its name subject to Excel sheet
+    name restrictions and duplicate-name adjustment.
+  - ### Table: N (A1-C4) anchors the immediately following Markdown table at
+    that worksheet range, including supported merge markers.
+  - Do not combine this dialect with --sheet-mode or --sheet-heading-depth;
+    such combinations are rejected as invalid CLI usage.
+  - --title is used as the fallback sheet name only when no ## Sheet: marker
+    exists.
+  - Invalid Sheet:/Table: markers, or a Table: marker without an immediately
+    following Markdown table, cause conversion to fail instead of being guessed.
 `;
+var CliUsageError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "CliUsageError";
+    this.exitCode = 2;
+  }
+};
+function readOption(args, index2, name) {
+  const value = args[index2 + 1];
+  if (!value || value.startsWith("--")) {
+    throw new CliUsageError(`${name} requires a value.`);
+  }
+  return value;
 }
-function usageError(message) {
-  return new CliUsageError(message);
+function isLocalRelativeImagePath(value) {
+  return !isAbsolute(value) && !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.startsWith("//");
 }
-function parseArgs(args) {
-  const options = { input: void 0, out: void 0, title: void 0, template: void 0 };
-  for (let i = 0; i < args.length; i += 1) {
-    const arg = args[i];
-    if (arg === "--help" || arg === "-h") {
-      return { help: true };
-    }
-    if (arg === "--version") {
-      return { version: true };
-    }
-    if (arg === "--out") {
-      options.out = args[++i];
-      if (!options.out || options.out.startsWith("-")) {
-        throw usageError("--out requires a path.");
-      }
-      continue;
-    }
-    if (arg === "--title") {
-      options.title = args[++i];
-      if (!options.title || options.title.startsWith("-")) {
-        throw usageError("--title requires text.");
-      }
-      continue;
-    }
-    if (arg === "--template") {
-      options.template = args[++i];
-      if (!options.template || options.template.startsWith("-")) {
-        throw usageError("--template requires a .pptx path.");
-      }
-      continue;
-    }
-    if (arg.startsWith("-")) {
-      throw usageError(`Unknown option: ${arg}`);
-    }
-    if (options.input) {
-      throw usageError(`Unexpected argument: ${arg}`);
-    }
-    options.input = arg;
+function contentTypeForPath(value) {
+  const lower = value.toLowerCase();
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
+    return "image/jpeg";
   }
-  if (!options.input) {
-    throw usageError("Input Markdown path is required. Use --help for usage.");
+  if (lower.endsWith(".gif")) {
+    return "image/gif";
   }
-  if (!options.out) {
-    throw usageError("--out is required. Use --help for usage.");
-  }
-  return options;
+  return "image/png";
 }
-function resolveLocalImage(url, sourcePath) {
-  if (!sourcePath || /^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(url)) {
-    return void 0;
+function readSheetHeadingDepth(value) {
+  if (value !== "1" && value !== "2") {
+    throw new CliUsageError("--sheet-heading-depth must be 1 or 2.");
   }
-  const cleanUrl = url.split("#")[0].split("?")[0];
-  const extension2 = path2.extname(cleanUrl).slice(1).toLowerCase();
-  if (!["png", "jpg", "jpeg", "gif"].includes(extension2)) {
-    return void 0;
+  return Number(value);
+}
+function readSheetMode(value) {
+  if (value !== "single" && value !== "heading") {
+    throw new CliUsageError("--sheet-mode must be single or heading.");
   }
-  try {
-    const imagePath = path2.resolve(path2.dirname(sourcePath), decodeURIComponent(cleanUrl));
-    const sourceDir = path2.resolve(path2.dirname(sourcePath));
-    const relative = path2.relative(sourceDir, imagePath);
-    if (relative.startsWith("..") || path2.isAbsolute(relative)) {
-      return void 0;
+  return value;
+}
+function readTableStyle(value) {
+  if (value !== "plain" && value !== "bordered") {
+    throw new CliUsageError("--table-style must be plain or bordered.");
+  }
+  return value;
+}
+function readInputDialect(value) {
+  if (value !== "markdown" && value !== "miku-xlsx2md") {
+    throw new CliUsageError("--input-dialect must be markdown or miku-xlsx2md.");
+  }
+  return value;
+}
+async function collectImageAssets(markdown, inputPath, inputDialect) {
+  const inputDir = dirname(resolve(inputPath));
+  const model = markdownToXlsxModel(markdown, { inputDialect });
+  const paths = model.sheets.flatMap((sheet) => sheet.rows.flatMap((row) => (row.imageRefs ?? []).map((ref) => ref.path)));
+  const uniquePaths = Array.from(new Set(paths)).filter(isLocalRelativeImagePath);
+  const assets = [];
+  for (const imagePath of uniquePaths) {
+    try {
+      assets.push({
+        path: imagePath,
+        data: await readFile(resolve(inputDir, imagePath)),
+        contentType: contentTypeForPath(imagePath)
+      });
+    } catch {
     }
-    return {
-      bytes: readFileSync(imagePath),
-      extension: extension2
-    };
-  } catch {
-    return void 0;
   }
+  return assets;
 }
 async function main(args) {
-  const options = parseArgs(args);
-  if (options.help) {
-    process.stdout.write(usage());
+  if (args.includes("--help") || args.length === 0) {
+    process.stdout.write(usage);
     return;
   }
-  if (options.version) {
+  if (args.includes("--version")) {
     process.stdout.write(`${package_default.version}
 `);
     return;
   }
-  const workingDir = process.cwd();
-  const inputPath = path2.resolve(workingDir, options.input);
-  const outputPath = path2.resolve(workingDir, options.out);
-  const templatePath = options.template ? path2.resolve(workingDir, options.template) : void 0;
-  const markdown = await readFile(inputPath, "utf8");
-  const result = markdownToPptxResult(markdown, {
-    title: options.title,
-    sourcePath: inputPath,
-    ...templatePath ? { templatePptx: await readFile(templatePath) } : {},
-    resolveImage: resolveLocalImage
-  });
-  await mkdir(path2.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, result.pptx);
-  for (const diagnostic of result.diagnostics) {
-    process.stderr.write(`${diagnostic.severity}: ${diagnostic.code}: ${diagnostic.message}
-`);
+  let input = "";
+  let out = "";
+  let template = "";
+  let sheetModeWasSpecified = false;
+  let sheetHeadingDepthWasSpecified = false;
+  const options = {
+    inputDialect: "markdown",
+    sheetMode: "single",
+    sheetHeadingDepth: 1,
+    tableStyle: "bordered",
+    headerRow: true
+  };
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === "--out") {
+      out = readOption(args, i, arg);
+      i += 1;
+    } else if (arg === "--template") {
+      template = readOption(args, i, arg);
+      i += 1;
+    } else if (arg === "--input-dialect") {
+      options.inputDialect = readInputDialect(readOption(args, i, arg));
+      i += 1;
+    } else if (arg === "--sheet-mode") {
+      options.sheetMode = readSheetMode(readOption(args, i, arg));
+      sheetModeWasSpecified = true;
+      i += 1;
+    } else if (arg === "--sheet-heading-depth") {
+      options.sheetHeadingDepth = readSheetHeadingDepth(readOption(args, i, arg));
+      sheetHeadingDepthWasSpecified = true;
+      i += 1;
+    } else if (arg === "--title") {
+      options.title = readOption(args, i, arg);
+      i += 1;
+    } else if (arg === "--table-style") {
+      options.tableStyle = readTableStyle(readOption(args, i, arg));
+      i += 1;
+    } else if (arg === "--no-header-row") {
+      options.headerRow = false;
+    } else if (arg.startsWith("--")) {
+      throw new CliUsageError(`Unknown option: ${arg}`);
+    } else if (!input) {
+      input = arg;
+    } else {
+      throw new CliUsageError(`Unexpected argument: ${arg}`);
+    }
   }
-  process.stdout.write(`Wrote ${path2.relative(workingDir, outputPath)}
-`);
+  if (!input) {
+    throw new CliUsageError("Input Markdown file is required.");
+  }
+  if (!out) {
+    throw new CliUsageError("--out <file> is required.");
+  }
+  if (options.inputDialect === "miku-xlsx2md" && (sheetModeWasSpecified || sheetHeadingDepthWasSpecified)) {
+    throw new CliUsageError("--input-dialect miku-xlsx2md cannot be combined with --sheet-mode or --sheet-heading-depth.");
+  }
+  const markdown = await readFile(input, "utf8");
+  options.imageAssets = await collectImageAssets(markdown, input, options.inputDialect);
+  if (template) {
+    options.templateXlsx = await readFile(template);
+  }
+  const workbook = md2xlsx(markdown, options);
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, workbook);
 }
 
-// scripts/miku-md2pptx-cli.mjs
+// scripts/miku-md2xlsx-cli.mjs
 try {
   await main(process.argv.slice(2));
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}
 `);
-  process.exitCode = error instanceof CliUsageError ? 2 : 1;
+  process.exitCode = Number.isInteger(error?.exitCode) ? error.exitCode : 1;
 }
